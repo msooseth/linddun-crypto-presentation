@@ -9,12 +9,11 @@
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
 
-% Styling intentionally minimal --- to be refined later.
-% \usetheme{metropolis}
+\usetheme{metropolis}
 
-\title{LINDDUN: A precise way to quantify privacy harms}
-\subtitle{And what cypherpunks should do about it}
-\author{}
+\title{Naming the Harm}
+\subtitle{A privacy threat vocabulary for cypherpunks}
+\author{Daneil Calderon, Mate Soos}
 \institute{}
 \date{\today}
 
@@ -26,12 +25,14 @@
 % ------------------------------------------------------------
 \begin{frame}{Why this talk?}
 \begin{itemize}
-  \item Cypherpunks care deeply about privacy --- it's in our DNA
-  \item But: we tend to argue \emph{against} surveillance without a shared
-        vocabulary for what we're arguing \emph{for}
-  \item \textbf{LINDDUN} gives us a precise, structured taxonomy of privacy harms
-  \item Recognized by NIST; aligned with the EU GDPR's data-protection-by-design framing
-  \item Yet rarely discussed at cypherpunk congresses --- this talk aims to fill this gap
+  \item ``Privacy is necessary for an open society in the electronic age.''
+        --- Eric Hughes, \emph{A Cypherpunk's Manifesto}, 1993
+  \item 32 years later, we still argue \emph{against} surveillance without
+        a shared vocabulary for what we're arguing \emph{for}
+  \item \textbf{LINDDUN} is the most precise taxonomy of privacy harms we have ---
+        built in academia, cited by regulators, almost never used here
+  \item This talk: borrow the vocabulary, use it, turn it on the people who
+        wrote it down
 \end{itemize}
 \end{frame}
 
@@ -61,17 +62,20 @@ on Microsoft's STRIDE security threat framework.}
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Privacy issues in crypto today}
+\begin{frame}{The state of privacy in crypto, 2026}
 \begin{itemize}
+  \item \textbf{Roman Storm} convicted in 2025 for writing Tornado Cash ---
+        one count, hung jury on the rest. \emph{Writing privacy code is
+        being prosecuted as a crime.}
+  \item \textbf{Tornado Cash itself}: OFAC-sanctioned 2022, vacated by the
+        5th Circuit 2024, lifted by Treasury 2025. The reversals don't undo
+        the chill on developers.
   \item \textbf{Chain analysis as an industry}: Chainalysis, Elliptic, TRM Labs ---
-        routinely cluster addresses and serve subpoenas
+        cluster addresses on contract, sell to law enforcement, serve subpoenas
+  \item \textbf{KYC database leaks}: Ledger (2020), exchange breaches ---
+        real identities tied directly to on-chain history
   \item \textbf{Doxxing-by-default}: post your ENS to Twitter, expose
         your full transaction history forever
-  \item \textbf{Sanctioned mixers}: OFAC sanctioned Tornado Cash (2022),
-        vacated by 5th Circuit (2024) and lifted by Treasury (2025);
-        developer Roman Storm convicted on one count, hung jury on the rest (2025)
-  \item \textbf{KYC database leaks}: Ledger (2020), exchange breaches ---
-        KYC tied directly to on-chain identity
   \item \textbf{Mempool surveillance}: MEV searchers and front-runners
         watch every pending transaction
 \end{itemize}
@@ -86,8 +90,11 @@ violated and \emph{how}.}
 \begin{itemize}
   \item A privacy threat modeling framework
   \item Developed at \textbf{KU Leuven} in 2010 by Deng et al.
-  \item Listed in \textbf{NIST}'s Privacy Framework resource repository (2020)\footnote{\scriptsize Catalogued as a privacy threat-modeling tool under subcategories ID.RA-P3/P4/P5 --- one of several recommended tools, not part of the framework's core.}
-  \item Operationalizes \textbf{GDPR Article 25}'s ``data protection by design'' obligation\footnote{\scriptsize ``Personal data'' itself is older --- it dates to Directive 95/46/EC (1995) and was inherited by GDPR.}
+  \item Modeled deliberately on Microsoft's STRIDE security framework
+  \item Yes, NIST cites it\footnote{\scriptsize Catalogued under ID.RA-P3/P4/P5 in NIST's Privacy Framework resource repository --- one of several tools, not the core.} and the EU's GDPR ``data protection by design''
+        clause sits over it.\footnote{\scriptsize GDPR Article 25; the underlying notion of ``personal data'' is older, from Directive 95/46/EC (1995).}
+        \emph{The regulator's vocabulary is worth knowing precisely so we
+        can use it back at them.}
 \end{itemize}
 
 \bigskip
@@ -95,7 +102,7 @@ violated and \emph{how}.}
 \begin{itemize}
   \item Systematically \emph{elicit} privacy threats in a system, so none
         are missed by intuition
-  \item Map each threat to concrete \emph{mitigations}
+  \item Map each threat to concrete \emph{mitigations} ---
         making privacy tradeoffs explicit
 \end{itemize}
 \end{frame}
@@ -178,7 +185,7 @@ be clean at one stage and disastrous at another.}
 
 % ------------------------------------------------------------
 \begin{frame}{Privacy-Enhancing Technologies (PETs)}
-\textbf{Hard PETs} --- assume third parties \emph{cannot} be trusted; minimize data:
+\textbf{Hard PETs} --- assume the adversary \emph{is} the third party; minimize data at source:
 \begin{itemize}
   \item Zero-knowledge proofs (zk-SNARKs, zk-STARKs)
   \item Ring signatures, group signatures, anonymous credentials
@@ -186,15 +193,16 @@ be clean at one stage and disastrous at another.}
   \item Secure multi-party computation, homomorphic encryption
 \end{itemize}
 
-\textbf{Soft PETs} --- assume a trusted third party; control \& audit:
+\textbf{Soft PETs} --- assume the operator is benevolent; control \& audit \emph{after} collection:
 \begin{itemize}
-  \item Differential privacy
+  \item Differential privacy (central; local DP is harder and rarely deployed)
   \item Access control, encryption-at-rest
   \item Pseudonymization
 \end{itemize}
 
 \vfill
-\textit{Cypherpunks gravitate toward hard PETs --- and crypto is full of them.}
+\textit{The cypherpunk default is hard PETs --- and crypto is full of them.
+Soft PETs ask you to trust the operator. Plenty of operators don't deserve it.}
 \end{frame}
 
 % ------------------------------------------------------------
@@ -362,28 +370,29 @@ how their data is collected and used.
 
 % ------------------------------------------------------------
 \begin{frame}{7. Non-compliance}
-\textbf{Definition.} Deviating from security and data-management best practice,
-standards, and law.
+\textbf{Definition.} Deviating from privacy law, standards, and best practice.
 
 \bigskip
-\textbf{Crypto example.}
+\textbf{Read this carefully.} ``Compliance'' is whatever the regulator wrote down.
+At a cypherpunk congress, we should be honest that several things regulators
+\emph{count as compliance} are themselves privacy harms:
 \begin{itemize}
-  \item Tension between blockchain immutability and GDPR Article 17 (erasure)
-  \item Travel Rule (FATF, MiCA): VASPs must share counterparty PII ---
-        often implemented insecurely
-  \item DeFi front-ends with no privacy policy, no consent flows, no DPO
-  \item Sanctioned-address screening enforced \emph{after} the fact ---
-        leaking who is sanctioned
+  \item \textbf{FATF Travel Rule / MiCA}: VASPs forced to share counterparty
+        PII --- mandated leakage between every regulated wallet
+  \item \textbf{OFAC screening}: enforced after the fact, leaking who was
+        screened, when, and on what address
+  \item \textbf{GDPR Article 17 vs.\ blockchain immutability}: a real
+        conflict --- ``store hashes, not data'' is privacy theatre when the
+        preimage is small enough to brute-force
 \end{itemize}
 
 \bigskip
-\textbf{PET mitigation.}
+\textbf{The contested middle ground.}
 \begin{itemize}
-  \item \textbf{Privacy-by-design} architecture: store hashes, not data
-  \item \textbf{ZK compliance proofs} (Privacy Pools, Nocturne):
-        ``I am not on the OFAC list'' without revealing identity
-  \item \textbf{Selective auditability}: the regulator gets a viewing key;
-        the public does not
+  \item \textbf{Privacy Pools}, \textbf{Nocturne}: ``ZK proof I'm not on the
+        OFAC list.'' Some see compliant privacy; others see surveillance
+        rails with extra cryptography.
+        \emph{LINDDUN won't decide for you. Your politics will.}
 \end{itemize}
 \end{frame}
 
@@ -494,15 +503,44 @@ using both \textbf{technical} and organizational processes.
 \end{frame}
 
 % ------------------------------------------------------------
+\begin{frame}{What LINDDUN does \emph{not} model}
+\begin{itemize}
+  \item \textbf{Adversary-agnostic.} A state intelligence agency, a chain
+        analysis firm, and a curious neighbor are the same ``adversary'' to
+        LINDDUN. A feature for engineers, a bug for activists.
+  \item \textbf{No power asymmetry.} The harm to a journalist surveilled by
+        their government is not the harm of an ad-tracking pixel ---
+        LINDDUN treats both as ``Identifying.''
+  \item \textbf{No coercion.} A consent dialog satisfies \emph{Unawareness} ---
+        but consent under threat of being unbanked, deplatformed, or denied
+        service is not consent.
+  \item \textbf{No political economy.} Who profits from the data? Who is
+        forced to produce it? LINDDUN doesn't ask.
+\end{itemize}
+
+\vfill
+\textit{LINDDUN is a precise vocabulary, not a political theory.
+Bring your own politics.}
+\end{frame}
+
+% ------------------------------------------------------------
 \begin{frame}{Takeaways}
 \begin{itemize}
   \item LINDDUN gives cypherpunks a \textbf{precise vocabulary} for privacy
-        harms --- the same one regulators, NIST, and the EU already use
+        harms --- the same one regulators use. Speak it fluently to argue back.
   \item Each of the 7 harms maps to \textbf{concrete crypto attack patterns}
-        --- and to a \textbf{matching PET}
-  \item Privacy is a \textbf{spectrum of tradeoffs}, not a binary; LINDDUN
-        structures the conversation
-  \item Use it during your own protocol design
+        and to a \textbf{matching PET}.
+  \item Privacy is a \textbf{spectrum of tradeoffs}, not a binary;
+        LINDDUN structures the conversation but doesn't make the choice for you.
+\end{itemize}
+
+\bigskip
+\textbf{What to do this week.}
+\begin{itemize}
+  \item Pick a wallet, dApp, or protocol you depend on. Run LINDDUN on it.
+  \item Publish the threat model. Tag the maintainers. Make privacy a
+        deliverable, not a marketing claim.
+  \item Defend the right to write and publish privacy code.
 \end{itemize}
 
 \vfill

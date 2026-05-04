@@ -1,0 +1,365 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+% Styling intentionally minimal --- to be refined later.
+% \usetheme{metropolis}
+
+\title{LINDDUN: A precise way to quantify privacy harms}
+\subtitle{And what cypherpunks should do about it}
+\author{Mate Soos}
+\institute{Argot Collective}
+\date{\today}
+
+\begin{document}
+
+% ------------------------------------------------------------
+\frame{\titlepage}
+
+% ------------------------------------------------------------
+\begin{frame}{Why this talk?}
+\begin{itemize}
+  \item Cypherpunks care deeply about privacy --- it's in our DNA
+  \item But: we tend to argue \emph{against} surveillance without a shared
+        vocabulary for what we're arguing \emph{for}
+  \item \textbf{LINDDUN} gives us a precise, structured taxonomy of privacy harms
+  \item Adopted by NIST; its concepts shaped the EU's GDPR
+  \item Yet rarely discussed at cypherpunk congresses --- this talk aims to fill this gap
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Privacy issues in crypto today}
+\begin{itemize}
+  \item \textbf{Chain analysis as an industry}: Chainalysis, Elliptic, TRM Labs ---
+        routinely cluster addresses and serve subpoenas
+  \item \textbf{Doxxing-by-default}: post your ENS to Twitter, expose
+        your full transaction history forever
+  \item \textbf{Sanctioned mixers}: OFAC sanctioned Tornado Cash (2022);
+        developers prosecuted
+  \item \textbf{KYC database leaks}: Ledger (2020), exchange breaches ---
+        KYC tied directly to on-chain identity
+  \item \textbf{Mempool surveillance}: MEV searchers and front-runners
+        watch every pending transaction
+\end{itemize}
+
+\vfill
+\textit{We need a precise way to talk about \emph{which} privacy property is
+violated and \emph{how}.}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{What is LINDDUN?}
+\begin{itemize}
+  \item A privacy threat modeling framework
+  \item Developed at \textbf{KU Leuven} in 2010 by Deng et al.
+  \item Formally adopted by \textbf{NIST} in its Privacy Framework (2020)
+  \item Influenced the GDPR's shift from ``PII'' to the broader ``personal data''
+\end{itemize}
+
+\bigskip
+\textbf{Goals.}
+\begin{itemize}
+  \item Systematically \emph{elicit} privacy threats in a system, so none
+        are missed by intuition
+  \item Map each threat to concrete \emph{mitigations}
+        making privacy tradeoffs explicit
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+\definecolor{linddundark}{rgb}{0.0, 0.4, 0.0}
+\begin{frame}{The 7 privacy harms}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.72\textwidth}@{}}
+  \textcolor{linddundark}{\textbf{L}inking}
+      & Associating data items to learn about an individual or group \\[0.3em]
+  \textcolor{linddundark}{\textbf{I}dentifying} & Learning the identity of an individual \\[0.3em]
+  \textcolor{linddundark}{\textbf{N}on-repudiation}
+      & Attributing a claim to an individual; loss of plausible deniability \\[0.3em]
+  \textcolor{linddundark}{\textbf{D}etecting}
+      & Deducing involvement of an individual through observation \\[0.3em]
+  \textcolor{linddundark}{\textbf{D}ata Disclosure}
+      & Excessively collecting, storing, processing or sharing personal data \\[0.3em]
+  \textcolor{linddundark}{\textbf{U}nawareness / Unintervenability}
+      & Failing to inform or empower the data subject \\[0.3em]
+  \textcolor{linddundark}{\textbf{N}on-compliance}
+      & Deviating from privacy law and best practice \\
+\end{tabular}
+
+\vspace{0.8em}
+\small\textit{Each harm is independently identifiable, mitigatable, and tradeable against utility.}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Privacy-Enhancing Technologies (PETs)}
+\textbf{Hard PETs} --- assume third parties \emph{cannot} be trusted; minimize data:
+\begin{itemize}
+  \item Zero-knowledge proofs (zk-SNARKs, zk-STARKs)
+  \item Ring signatures, group signatures, anonymous credentials
+  \item Mixnets, onion routing
+  \item Secure multi-party computation, homomorphic encryption
+\end{itemize}
+
+\textbf{Soft PETs} --- assume a trusted third party; control \& audit:
+\begin{itemize}
+  \item Differential privacy
+  \item Access control, encryption-at-rest
+  \item Pseudonymization
+\end{itemize}
+
+\vfill
+\textit{Cypherpunks gravitate toward hard PETs --- and crypto is full of them.}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{1. Linking}
+\textbf{Definition.} Associating data items or actions to learn about an
+individual or group --- without necessarily knowing who they are.
+
+\bigskip
+\textbf{Crypto example.} Blockchain analysis firms cluster addresses by:
+\begin{itemize}
+  \item co-spending heuristics (multiple inputs $\Rightarrow$ same owner)
+  \item address reuse, dust attacks, timing correlation
+  \item linking on-chain to off-chain (ENS, exchange deposits, broadcasting IP)
+\end{itemize}
+
+\bigskip
+\textbf{PET mitigation.}
+\begin{itemize}
+  \item \textbf{CoinJoin} (Wasabi, JoinMarket): break the co-spending heuristic
+  \item \textbf{Stealth addresses} (Monero, Umbra on Ethereum): each payment
+        lands on a fresh, unlinkable address
+  \item Best practice: a fresh receiving address every time
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{2. Identifying}
+\textbf{Definition.} Learning the identity of an individual --- through leaks,
+deduction, or inference from supposedly pseudonymous data.
+
+\bigskip
+\textbf{Crypto example.}
+\begin{itemize}
+  \item KYC at a centralized exchange ties a real identity to a deposit address
+  \item One identified address $\Rightarrow$ entire on-chain history retroactively deanonymized
+  \item ENS names, NFT profile pictures, public donation addresses --- self-doxxing
+\end{itemize}
+
+\bigskip
+\textbf{PET mitigation.}
+\begin{itemize}
+  \item \textbf{zk-SNARKs} (Zcash shielded pool, Aztec): prove a valid transaction
+        without revealing sender, recipient, or amount
+  \item \textbf{Ring signatures} (Monero): the signer is one of $n$ possible
+        signers --- identity hidden in an anonymity set
+  \item \textbf{Anonymous credentials}: prove ``I am over 18 and not sanctioned''
+        without revealing who you are
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{3. Non-repudiation}
+\textbf{Definition.} Being able to attribute a claim to an individual ---
+eliminating plausible deniability.
+
+\bigskip
+\textbf{Crypto example.}
+\begin{itemize}
+  \item Every signed transaction is permanent, public evidence:
+        a donation, a DAO vote, an NFT mint
+  \item Donate to a politically inconvenient cause --- the receipt lives forever
+  \item DAO votes are cryptographically attributable, even years later, in
+        jurisdictions where the topic later becomes illegal
+\end{itemize}
+
+\bigskip
+\textbf{PET mitigation.}
+\begin{itemize}
+  \item \textbf{Ring signatures} provide \emph{deniable} signing ---
+        ``one of these $n$ keys signed it''
+  \item \textbf{Shielded transactions} (Zcash) leave no public attribution
+  \item \textbf{ZK voting} (Semaphore, MACI): prove eligibility, not identity
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{4. Detecting}
+\textbf{Definition.} Deducing the involvement of an individual through
+observation --- even without seeing content.
+
+\bigskip
+\textbf{Crypto example.}
+\begin{itemize}
+  \item \emph{That} a transaction occurred is itself sensitive ---
+        the mempool reveals intent before confirmation
+  \item Dust attacks: send tiny amounts to probe whether an address is active
+  \item Network layer: observe which IP first relays a transaction
+\end{itemize}
+
+\bigskip
+\textbf{PET mitigation.}
+\begin{itemize}
+  \item \textbf{Dandelion++} (BIP-156; deployed in Monero, Grin): hide the
+        originating node by stem-then-fluff propagation
+  \item \textbf{Mixnets} (Nym), Tor: anonymize the network layer
+  \item \textbf{Encrypted mempools} (Flashbots Protect, SUAVE): hide
+        pre-confirmation intent
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{5. Data Disclosure}
+\textbf{Definition.} Excessively collecting, storing, processing, or sharing
+personal data.
+
+\bigskip
+\textbf{Crypto example.}
+\begin{itemize}
+  \item Public blockchains disclose \emph{everything} by design: every amount,
+        every counterparty, every smart-contract state, forever, to everyone
+  \item This is the polar opposite of \emph{data minimization}, the foundational
+        privacy principle
+  \item Even ``layer 2'' rollups typically post all data back to L1
+\end{itemize}
+
+\bigskip
+\textbf{PET mitigation.}
+\begin{itemize}
+  \item \textbf{Confidential Transactions} (Bulletproofs): hide amounts while
+        remaining auditable
+  \item \textbf{Zcash shielded pool}, \textbf{Aztec}: hide everything but validity
+  \item \textbf{FHE-based rollups} (Fhenix, Inco): smart contracts that
+        compute on ciphertext
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{6. Unawareness \& Unintervenability}
+\textbf{Definition.} Failing to inform or empower the data subject about
+how their data is collected and used.
+
+\bigskip
+\textbf{Crypto example.}
+\begin{itemize}
+  \item Most users do \emph{not} understand that their entire transaction
+        history is public, queryable, and permanent
+  \item No ``delete'' button --- on-chain data is immutable
+  \item No realistic ``right to be forgotten'' --- in direct conflict with
+        GDPR Article 17
+  \item Smart contracts often store personal data hashes that cannot be erased
+\end{itemize}
+
+\bigskip
+\textbf{PET mitigation.}
+\begin{itemize}
+  \item Wallet UX with \textbf{privacy scoring} (``this transaction reveals
+        X to public observers'')
+  \item \textbf{Selective disclosure} via ZK: user controls who sees what
+  \item Off-chain personal data with on-chain commitments only ---
+        ``forgetting'' becomes deleting the off-chain record
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{7. Non-compliance}
+\textbf{Definition.} Deviating from security and data-management best practice,
+standards, and law.
+
+\bigskip
+\textbf{Crypto example.}
+\begin{itemize}
+  \item Tension between blockchain immutability and GDPR Article 17 (erasure)
+  \item Travel Rule (FATF, MiCA): VASPs must share counterparty PII ---
+        often implemented insecurely
+  \item DeFi front-ends with no privacy policy, no consent flows, no DPO
+  \item Sanctioned-address screening enforced \emph{after} the fact ---
+        leaking who is sanctioned
+\end{itemize}
+
+\bigskip
+\textbf{PET mitigation.}
+\begin{itemize}
+  \item \textbf{Privacy-by-design} architecture: store hashes, not data
+  \item \textbf{ZK compliance proofs} (Privacy Pools, Nocturne):
+        ``I am not on the OFAC list'' without revealing identity
+  \item \textbf{Selective auditability}: the regulator gets a viewing key;
+        the public does not
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Concrete tradeoffs --- privacy is not free}
+\begin{itemize}
+  \item \textbf{Zcash shielded vs.\ transparent.} Only $\sim$5\% of Zcash
+        transactions are shielded --- proving keys, longer wallet sync, patchy
+        hardware-wallet support. \emph{Privacy lost to UX cost.}
+
+  \medskip
+  \item \textbf{Monero ring signatures.} A typical transaction is $\sim$2\,KB
+        vs.\ Bitcoin's $\sim$250 bytes; blockchain growth and verification cost
+        scale up accordingly. \emph{Privacy paid for in bandwidth and storage.}
+
+  \medskip
+  \item \textbf{Tornado Cash anonymity set.} Stronger privacy requires
+        waiting longer between deposit and withdrawal. \emph{Privacy paid
+        for in latency.}
+
+  \medskip
+  \item \textbf{ZK rollup proving.} Proof generation can take seconds to
+        minutes on dedicated hardware. \emph{Privacy paid for in compute,
+        and in centralization of provers.}
+\end{itemize}
+
+\vfill
+\textit{LINDDUN doesn't tell you which tradeoff to make --- it tells you
+what you are trading.}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Takeaways}
+\begin{itemize}
+  \item LINDDUN gives cypherpunks a \textbf{precise vocabulary} for privacy
+        harms --- the same one regulators, NIST, and the EU already use
+  \item Each of the 7 harms maps to \textbf{concrete crypto attack patterns}
+        --- and to a \textbf{matching PET}
+  \item Privacy is a \textbf{spectrum of tradeoffs}, not a binary; LINDDUN
+        structures the conversation
+  \item Use it in your own protocol design --- before the regulators do it
+        for you
+\end{itemize}
+
+\vfill
+\centering\Large Questions?
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}[allowframebreaks]{References}
+\footnotesize
+\begin{itemize}
+  \item Deng, Wuyts, Scandariato, Preneel, Joosen.
+        \emph{A privacy threat analysis framework supporting the elicitation
+        and fulfillment of privacy requirements}, 2010. \\
+        \url{https://link.springer.com/article/10.1007/s00766-010-0115-7}
+  \item LINDDUN homepage: \url{https://linddun.org/}
+  \item LINDDUN threat types: \url{https://linddun.org/threat-types/}
+  \item NIST Privacy Framework --- LINDDUN integration: \\
+        \url{https://www.nist.gov/privacy-framework/linddun-privacy-threat-modeling-framework}
+  \item NIST Privacy Framework v1.0: \\
+        \url{https://www.nist.gov/system/files/documents/2021/05/05/NIST-Privacy-Framework-V1.0-Core-PDF.pdf}
+  \item EU GDPR: \url{https://gdpr-info.eu/}
+  \item GDPR Art.\ 4 (definitions): \url{https://gdpr-info.eu/art-4-gdpr/}
+  \item Privacy-Enhancing Technologies (Wikipedia):
+        \url{https://en.wikipedia.org/wiki/Privacy-enhancing_technologies}
+  \item Hansen, ``Privacy Terminology'' (IETF draft, 2010): \\
+        \url{https://datatracker.ietf.org/doc/id/draft-hansen-privacy-terminology-00.html}
+  \item LINDDUN 2015 threat-modeling guide: \\
+        \url{https://www.cs.kuleuven.be/publicaties/rapporten/cw/CW685.pdf}
+\end{itemize}
+\end{frame}
+
+\end{document}

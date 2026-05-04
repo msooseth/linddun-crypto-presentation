@@ -33,6 +33,30 @@
 \end{frame}
 
 % ------------------------------------------------------------
+\begin{frame}{Privacy is not Security --- but both are about trust}
+\begin{itemize}
+  \item \textbf{Security}: who can \emph{access or alter} the data?
+  \item \textbf{Privacy}: even with perfect access control, what does the
+        \emph{authorized} party learn, infer, or share about a person?
+  \item \textbf{Ethics}: should we collect or process this data \emph{at all}?
+\end{itemize}
+
+\bigskip
+\textbf{Why this matters for cypherpunks.}
+\begin{itemize}
+  \item A KYC database can be \emph{perfectly secure} and a privacy
+        disaster --- central aggregation, secondary use, leak risk
+  \item A signed on-chain transaction is a \emph{security feature}
+        (authenticity, integrity) and a privacy disaster
+        (public, eternal attribution)
+\end{itemize}
+
+\vfill
+\textit{Cypherpunks already think hard about security; LINDDUN is the
+matching vocabulary for privacy.}
+\end{frame}
+
+% ------------------------------------------------------------
 \begin{frame}{Privacy issues in crypto today}
 \begin{itemize}
   \item \textbf{Chain analysis as an industry}: Chainalysis, Elliptic, TRM Labs ---
@@ -98,6 +122,45 @@ violated and \emph{how}.}
 \end{frame}
 
 % ------------------------------------------------------------
+\begin{frame}{Privacy harms across the data lifecycle}
+\begin{columns}[T]
+  \begin{column}{0.31\textwidth}
+    \textcolor{linddundark}{\textbf{Collection}}
+    \begin{itemize}
+      \item Unawareness
+      \item Non-compliance
+    \end{itemize}
+    \emph{\small ``Did the user know? Did they consent?''}
+  \end{column}
+  \begin{column}{0.31\textwidth}
+    \textcolor{linddundark}{\textbf{Processing}}
+    \begin{itemize}
+      \item Linking
+      \item Identifying
+      \item Detecting
+    \end{itemize}
+    \emph{\small ``What can we infer?''}
+  \end{column}
+  \begin{column}{0.31\textwidth}
+    \textcolor{linddundark}{\textbf{Sharing / Output}}
+    \begin{itemize}
+      \item Data Disclosure
+      \item Non-repudiation
+    \end{itemize}
+    \emph{\small ``Who else sees it?''}
+  \end{column}
+\end{columns}
+
+\vfill
+\textit{Different harms bite at different stages --- the same protocol can
+be clean at one stage and disastrous at another.}
+
+\smallskip
+\footnotesize Adapted from Solove's data-lifecycle taxonomy.
+\end{frame}
+
+
+% ------------------------------------------------------------
 \begin{frame}{Privacy-Enhancing Technologies (PETs)}
 \textbf{Hard PETs} --- assume third parties \emph{cannot} be trusted; minimize data:
 \begin{itemize}
@@ -124,6 +187,11 @@ violated and \emph{how}.}
 individual or group --- without necessarily knowing who they are.
 
 \bigskip
+\textbf{Classic example.} Target identified pregnant customers from
+shopping patterns alone, mailing baby coupons before relatives knew.
+\emph{No name, no PII --- just enough linked records.}
+
+\bigskip
 \textbf{Crypto example.} Blockchain analysis firms cluster addresses by:
 \begin{itemize}
   \item co-spending heuristics (multiple inputs $\Rightarrow$ same owner)
@@ -145,7 +213,15 @@ individual or group --- without necessarily knowing who they are.
 \textbf{Definition.} Learning the identity of an individual --- through leaks,
 deduction, or inference from supposedly pseudonymous data.
 
-\bigskip
+\smallskip
+{\footnotesize
+\begin{tabular}{l|p{0.32\textwidth}|p{0.32\textwidth}}
+ & \textbf{Low linkability} & \textbf{High linkability} \\ \hline
+\textbf{Low ID}  & anonymous aggregate & Target's pregnancy prediction \\ \hline
+\textbf{High ID} & passport at a border check & Doxxed ENS wallet + full on-chain history \\
+\end{tabular}}
+
+\smallskip
 \textbf{Crypto example.}
 \begin{itemize}
   \item KYC at a centralized exchange ties a real identity to a deposit address
@@ -153,13 +229,13 @@ deduction, or inference from supposedly pseudonymous data.
   \item ENS names, NFT profile pictures, public donation addresses --- self-doxxing
 \end{itemize}
 
-\bigskip
+\smallskip
 \textbf{PET mitigation.}
 \begin{itemize}
   \item \textbf{zk-SNARKs} (Zcash shielded pool, Aztec): prove a valid transaction
         without revealing sender, recipient, or amount
-  \item \textbf{Ring signatures} (Monero): the signer is one of $n$ possible
-        signers --- identity hidden in an anonymity set
+  \item \textbf{Ring signatures} (Monero): one of $n$ possible signers ---
+        identity hidden in an anonymity set
   \item \textbf{Anonymous credentials}: prove ``I am over 18 and not sanctioned''
         without revealing who you are
 \end{itemize}
@@ -296,6 +372,35 @@ standards, and law.
 \end{frame}
 
 % ------------------------------------------------------------
+\begin{frame}{End-to-end scenario: a Tornado Cash mix}
+\textbf{Flow.}\quad address $A$ $\xrightarrow{\text{deposit}}$ Pool
+$\xrightarrow{\text{wait}}$ Pool
+$\xrightarrow{\text{ZK proof, relayer}}$ fresh address $B$
+
+\medskip
+{\footnotesize
+\begin{tabular}{p{0.20\textwidth}p{0.34\textwidth}p{0.36\textwidth}}
+  \hline
+  \textbf{Step} & \textbf{LINDDUN harm mitigated} & \textbf{Residual / new harm} \\ \hline
+  Deposit
+    & ---
+    & \textbf{Detecting}: deposit is public; mempool reveals intent \\
+  Wait
+    & Anonymity set grows
+    & \textbf{Detecting} via timing if you withdraw too soon \\
+  Withdraw via relayer
+    & \textbf{Linking} broken via ZK proof of inclusion;
+      \textbf{Identifying} mitigated --- relayer pays gas for $B$
+    & \textbf{Non-compliance}: OFAC-sanctioned 2022;
+      relayer trusted not to dox \\ \hline
+\end{tabular}}
+
+\vfill
+\textit{Privacy is not a property of ``the protocol'' --- it is a property
+of each \emph{flow} in it. LINDDUN forces you to reason flow by flow.}
+\end{frame}
+
+% ------------------------------------------------------------
 \begin{frame}{Concrete tradeoffs --- privacy is not free}
 \begin{itemize}
   \item \textbf{Zcash shielded vs.\ transparent.} Only $\sim$5\% of Zcash
@@ -361,6 +466,11 @@ what you are trading.}
         \url{https://datatracker.ietf.org/doc/id/draft-hansen-privacy-terminology-00.html}
   \item LINDDUN 2015 threat-modeling guide: \\
         \url{https://www.cs.kuleuven.be/publicaties/rapporten/cw/CW685.pdf}
+  \item Solove, \emph{A Taxonomy of Privacy}, U. Pa. L. Rev. 154:477, 2005. \\
+        \url{https://scholarship.law.upenn.edu/penn_law_review/vol154/iss3/1/}
+  \item Duhigg, \emph{How Companies Learn Your Secrets} (Target pregnancy
+        prediction), New York Times, 2012. \\
+        \url{https://www.nytimes.com/2012/02/19/magazine/shopping-habits.html}
 \end{itemize}
 \end{frame}
 

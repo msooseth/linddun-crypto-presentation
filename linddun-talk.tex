@@ -4,6 +4,7 @@
 \usepackage{lmodern}
 \usepackage{hyperref}
 \usepackage{xcolor}
+\usepackage{colortbl}
 
 % Styling intentionally minimal --- to be refined later.
 % \usetheme{metropolis}
@@ -73,21 +74,24 @@ violated and \emph{how}.}
 % ------------------------------------------------------------
 \definecolor{linddundark}{rgb}{0.0, 0.4, 0.0}
 \begin{frame}{The 7 privacy harms}
-\begin{tabular}{@{}p{0.22\textwidth}p{0.72\textwidth}@{}}
+\centering
+{\arrayrulecolor{lightgray}\large
+\begin{tabular}{p{0.22\textwidth}p{0.65\textwidth}}
+  \hline
   \textcolor{linddundark}{\textbf{L}inking}
-      & Associating data items to learn about an individual or group \\[0.3em]
-  \textcolor{linddundark}{\textbf{I}dentifying} & Learning the identity of an individual \\[0.3em]
+      & Associating data items to learn about an individual or group \\ \hline
+  \textcolor{linddundark}{\textbf{I}dentifying} & Learning the identity of an individual \\ \hline
   \textcolor{linddundark}{\textbf{N}on-repudiation}
-      & Attributing a claim to an individual; loss of plausible deniability \\[0.3em]
+      & Attributing a claim to an individual; loss of plausible deniability \\ \hline
   \textcolor{linddundark}{\textbf{D}etecting}
-      & Deducing involvement of an individual through observation \\[0.3em]
+      & Deducing involvement of an individual through observation \\ \hline
   \textcolor{linddundark}{\textbf{D}ata Disclosure}
-      & Excessively collecting, storing, processing or sharing personal data \\[0.3em]
+      & Excessively collecting, storing, processing or sharing personal data \\ \hline
   \textcolor{linddundark}{\textbf{U}nawareness / Unintervenability}
-      & Failing to inform or empower the data subject \\[0.3em]
+      & Failing to inform or empower the data subject \\ \hline
   \textcolor{linddundark}{\textbf{N}on-compliance}
-      & Deviating from privacy law and best practice \\
-\end{tabular}
+      & Deviating from privacy law and best practice \\ \hline
+\end{tabular}}
 
 \vspace{0.8em}
 \small\textit{Each harm is independently identifiable, mitigatable, and tradeable against utility.}

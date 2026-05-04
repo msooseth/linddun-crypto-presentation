@@ -13,7 +13,7 @@
 
 \title{Naming the Harm}
 \subtitle{A privacy threat vocabulary for cypherpunks}
-\author{Daneil Calderon, Mate Soos}
+\author{Daniel Calderon, Mate Soos}
 \institute{}
 \date{\today}
 
@@ -45,7 +45,7 @@
   \item \textbf{Ethics}: should we collect or process this data \emph{at all}?
 \end{itemize}
 
-\bigskip
+\smallskip
 \textbf{Why this matters for cypherpunks.}
 \begin{itemize}
   \item A KYC database can be \emph{perfectly secure} and a privacy
@@ -97,7 +97,7 @@ violated and \emph{how}.}
         can use it back at them.}
 \end{itemize}
 
-\bigskip
+\smallskip
 \textbf{Goals.}
 \begin{itemize}
   \item Systematically \emph{elicit} privacy threats in a system, so none
@@ -210,12 +210,11 @@ Soft PETs ask you to trust the operator. Plenty of operators don't deserve it.}
 \textbf{Definition.} Associating data items or actions to learn about an
 individual or group --- without necessarily knowing who they are.
 
-\bigskip
+\smallskip
 \textbf{Classic example.} Target identified pregnant customers from
 shopping patterns alone, mailing baby coupons before relatives knew.
 \emph{No name, no PII --- just enough linked records.}
 
-\bigskip
 \textbf{Crypto example.} Blockchain analysis firms cluster addresses by:
 \begin{itemize}
   \item co-spending heuristics (multiple inputs $\Rightarrow$ same owner)
@@ -223,11 +222,11 @@ shopping patterns alone, mailing baby coupons before relatives knew.
   \item linking on-chain to off-chain (ENS, exchange deposits, broadcasting IP)
 \end{itemize}
 
-\bigskip
+\smallskip
 \textbf{PET mitigation.}
 \begin{itemize}
   \item \textbf{CoinJoin} (Wasabi, JoinMarket): break the co-spending heuristic
-  \item \textbf{Stealth addresses} (Monero, Umbra on Ethereum): each payment
+  \item \textbf{Stealth addresses} (Umbra): each payment
         lands on a fresh, unlinkable address
 \end{itemize}
 \end{frame}
@@ -236,14 +235,6 @@ shopping patterns alone, mailing baby coupons before relatives knew.
 \begin{frame}{2. Identifying}
 \textbf{Definition.} Learning the identity of an individual --- through leaks,
 deduction, or inference from supposedly pseudonymous data.
-
-\smallskip
-{\footnotesize
-\begin{tabular}{l|p{0.32\textwidth}|p{0.32\textwidth}}
- & \textbf{Low linkability} & \textbf{High linkability} \\ \hline
-\textbf{Low ID}  & anonymous aggregate & Target's pregnancy prediction \\ \hline
-\textbf{High ID} & passport at a border check & Doxxed ENS wallet + full on-chain history \\
-\end{tabular}}
 
 \smallskip
 \textbf{Crypto example.}
@@ -260,8 +251,7 @@ deduction, or inference from supposedly pseudonymous data.
         without revealing sender, recipient, or amount
   \item \textbf{Ring signatures} (Monero): one of $n$ possible signers ---
         identity hidden in an anonymity set
-  \item \textbf{Anonymous credentials}: prove ``I am over 18 and not sanctioned''
-        without revealing who you are
+  \item \textbf{Anonymous creds}: prove ``I am over 18'' without revealing who you are
 \end{itemize}
 \end{frame}
 
@@ -270,7 +260,7 @@ deduction, or inference from supposedly pseudonymous data.
 \textbf{Definition.} Being able to attribute a claim to an individual ---
 eliminating plausible deniability.
 
-\bigskip
+\smallskip
 \textbf{Crypto example.}
 \begin{itemize}
   \item Every signed transaction is permanent, public evidence:
@@ -280,7 +270,7 @@ eliminating plausible deniability.
         jurisdictions where the topic later becomes illegal
 \end{itemize}
 
-\bigskip
+\smallskip
 \textbf{PET mitigation.}
 \begin{itemize}
   \item \textbf{Ring signatures} provide \emph{deniable} signing ---
@@ -295,7 +285,7 @@ eliminating plausible deniability.
 \textbf{Definition.} Deducing the involvement of an individual through
 observation --- even without seeing content.
 
-\bigskip
+\smallskip
 \textbf{Crypto example.}
 \begin{itemize}
   \item \emph{That} a transaction occurred is itself sensitive ---
@@ -304,11 +294,11 @@ observation --- even without seeing content.
   \item Network layer: observe which IP first relays a transaction
 \end{itemize}
 
-\bigskip
+\smallskip
 \textbf{PET mitigation.}
 \begin{itemize}
   \item \textbf{Dandelion++} (deployed in Monero May 2020, Grin): hide the
-        originating node by stem-then-fluff propagation\footnote{\scriptsize Successor to Dandelion (BIP-156); formal anonymity guarantees from Fanti et al., 2018.}
+        originating node by stem-then-fluff propagation
   \item \textbf{Mixnets} (Nym), Tor: anonymize the network layer
   \item \textbf{Encrypted mempools} (Flashbots Protect, SUAVE): hide
         pre-confirmation intent
@@ -320,7 +310,7 @@ observation --- even without seeing content.
 \textbf{Definition.} Excessively collecting, storing, processing, or sharing
 personal data.
 
-\bigskip
+\smallskip
 \textbf{Crypto example.}
 \begin{itemize}
   \item Public blockchains disclose \emph{everything} by design: every amount,
@@ -330,7 +320,7 @@ personal data.
   \item Even ``layer 2'' rollups typically post all data back to L1
 \end{itemize}
 
-\bigskip
+\smallskip
 \textbf{PET mitigation.}
 \begin{itemize}
   \item \textbf{Confidential Transactions} (Bulletproofs): hide amounts while
@@ -346,7 +336,7 @@ personal data.
 \textbf{Definition.} Failing to inform or empower the data subject about
 how their data is collected and used.
 
-\bigskip
+\smallskip
 \textbf{Crypto example.}
 \begin{itemize}
   \item Most users do \emph{not} understand that their entire transaction
@@ -354,10 +344,9 @@ how their data is collected and used.
   \item No ``delete'' button --- on-chain data is immutable
   \item No realistic ``right to be forgotten'' --- in direct conflict with
         GDPR Article 17
-  \item Smart contracts often store personal data hashes that cannot be erased
 \end{itemize}
 
-\bigskip
+\smallskip
 \textbf{PET mitigation.}
 \begin{itemize}
   \item Wallet UX with \textbf{privacy scoring} (``this transaction reveals
@@ -372,27 +361,22 @@ how their data is collected and used.
 \begin{frame}{7. Non-compliance}
 \textbf{Definition.} Deviating from privacy law, standards, and best practice.
 
-\bigskip
-\textbf{Read this carefully.} ``Compliance'' is whatever the regulator wrote down.
-At a cypherpunk congress, we should be honest that several things regulators
+\smallskip
+\textbf{Which regulator?} Compliance is whatever the regulator wrote down ---
+and not all regulators pull in the same direction.
+
+\smallskip
+The \textbf{Data Protection Agency (DPA)} enforces GDPR and is broadly on
+the side of privacy: minimization, purpose limitation, erasure.
+
+\smallskip
+\textbf{Other regulators push the other way.} Several things they
 \emph{count as compliance} are themselves privacy harms:
 \begin{itemize}
-  \item \textbf{FATF Travel Rule / MiCA}: VASPs forced to share counterparty
-        PII --- mandated leakage between every regulated wallet
+  \item \textbf{FATF Travel Rule}: VASPs forced to share counterparty
+        personal data --- mandated leakage between regulated wallets
   \item \textbf{OFAC screening}: enforced after the fact, leaking who was
         screened, when, and on what address
-  \item \textbf{GDPR Article 17 vs.\ blockchain immutability}: a real
-        conflict --- ``store hashes, not data'' is privacy theatre when the
-        preimage is small enough to brute-force
-\end{itemize}
-
-\bigskip
-\textbf{The contested middle ground.}
-\begin{itemize}
-  \item \textbf{Privacy Pools}, \textbf{Nocturne}: ``ZK proof I'm not on the
-        OFAC list.'' Some see compliant privacy; others see surveillance
-        rails with extra cryptography.
-        \emph{LINDDUN won't decide for you. Your politics will.}
 \end{itemize}
 \end{frame}
 
@@ -460,11 +444,11 @@ LINDDUN forces you to reason crossing by crossing.}
   \item \textbf{Zcash shielded vs.\ transparent.} Shielded use sat at
         $\sim$5\% for years (slow sync, proving keys, weak hardware-wallet
         support); climbed to $\sim$30\% in 2025 once Zashi and unified
-        addresses closed the UX gap.\footnote{\scriptsize Source: The Block / Coin Metrics, late 2025.} \emph{UX is the dominant privacy lever.}
+        addresses closed the UX gap.\emph{UX is the dominant privacy lever.}
 
   \medskip
   \item \textbf{Monero ring signatures.} A typical transaction is
-        $\sim$1.5\,KB after the Ring~Sig~v3 hard fork (early 2026)\footnote{\scriptsize $\sim$2\,KB before v3; $\sim$13\,KB before Bulletproofs (2018).}
+        $\sim$1.5\,KB after the Ring~Sig~v3 hard fork (early 2026)
         vs.\ Bitcoin's $\sim$250 bytes; blockchain growth and verification
         cost scale up accordingly. \emph{Privacy paid for in bandwidth and storage.}
 
@@ -507,7 +491,7 @@ using both \textbf{technical} and organizational processes.
 \begin{itemize}
   \item \textbf{Adversary-agnostic.} A state intelligence agency, a chain
         analysis firm, and a curious neighbor are the same ``adversary'' to
-        LINDDUN. A feature for engineers, a bug for activists.
+        LINDDUN.
   \item \textbf{No power asymmetry.} The harm to a journalist surveilled by
         their government is not the harm of an ad-tracking pixel ---
         LINDDUN treats both as ``Identifying.''
@@ -534,7 +518,7 @@ Bring your own politics.}
         LINDDUN structures the conversation but doesn't make the choice for you.
 \end{itemize}
 
-\bigskip
+\smallskip
 \textbf{What to do this week.}
 \begin{itemize}
   \item Pick a wallet, dApp, or protocol you depend on. Run LINDDUN on it.

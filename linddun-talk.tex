@@ -418,14 +418,16 @@ standards, and law.
 
 \vspace{0.6em}
 {\footnotesize
-\begin{tabular}{p{0.20\textwidth}p{0.72\textwidth}}
+{\arrayrulecolor{lightgray}
+\begin{tabular}{|p{0.20\textwidth}|p{0.68\textwidth}|}
+  \hline
   \textbf{Crossing in} & deposit tx is public --- \textcolor{linddundark}{\textbf{Detecting}}
-                          via mempool, \textcolor{linddundark}{\textbf{Identifying}} via $A$ \\
+                          via mempool, \textcolor{linddundark}{\textbf{Identifying}} via $A$ \\ \hline
   \textbf{Inside} & ZK proof of inclusion breaks the link between $A$ and $B$
-                    --- \textcolor{linddundark}{\textbf{Linking}} mitigated \\
+                    --- \textcolor{linddundark}{\textbf{Linking}} mitigated \\ \hline
   \textbf{Crossing out} & relayer learns $B$ (trust); residual
-                         \textcolor{linddundark}{\textbf{Non-compliance}} (OFAC, 2022) \\
-\end{tabular}}
+                         \textcolor{linddundark}{\textbf{Non-compliance}} (OFAC, 2022) \\ \hline
+\end{tabular}}}
 
 \vspace{0.4em}
 \textit{\footnotesize LINDDUN's recipe: draw the DFD, then enumerate the 7 harms

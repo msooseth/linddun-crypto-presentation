@@ -30,7 +30,7 @@
   \item But: we tend to argue \emph{against} surveillance without a shared
         vocabulary for what we're arguing \emph{for}
   \item \textbf{LINDDUN} gives us a precise, structured taxonomy of privacy harms
-  \item Adopted by NIST; its concepts shaped the EU's GDPR
+  \item Recognized by NIST; aligned with the EU GDPR's data-protection-by-design framing
   \item Yet rarely discussed at cypherpunk congresses --- this talk aims to fill this gap
 \end{itemize}
 \end{frame}
@@ -56,7 +56,8 @@
 
 \vfill
 \textit{Cypherpunks already think hard about security; LINDDUN is the
-matching vocabulary for privacy.}
+matching vocabulary for privacy --- by design: it was explicitly modeled
+on Microsoft's STRIDE security threat framework.}
 \end{frame}
 
 % ------------------------------------------------------------
@@ -66,8 +67,9 @@ matching vocabulary for privacy.}
         routinely cluster addresses and serve subpoenas
   \item \textbf{Doxxing-by-default}: post your ENS to Twitter, expose
         your full transaction history forever
-  \item \textbf{Sanctioned mixers}: OFAC sanctioned Tornado Cash (2022);
-        developers prosecuted
+  \item \textbf{Sanctioned mixers}: OFAC sanctioned Tornado Cash (2022),
+        vacated by 5th Circuit (2024) and lifted by Treasury (2025);
+        developer Roman Storm convicted on one count, hung jury on the rest (2025)
   \item \textbf{KYC database leaks}: Ledger (2020), exchange breaches ---
         KYC tied directly to on-chain identity
   \item \textbf{Mempool surveillance}: MEV searchers and front-runners
@@ -84,8 +86,8 @@ violated and \emph{how}.}
 \begin{itemize}
   \item A privacy threat modeling framework
   \item Developed at \textbf{KU Leuven} in 2010 by Deng et al.
-  \item Formally adopted by \textbf{NIST} in its Privacy Framework (2020)
-  \item Influenced the GDPR's shift from ``PII'' to the broader ``personal data''
+  \item Listed in \textbf{NIST}'s Privacy Framework resource repository (2020)\footnote{\scriptsize Catalogued as a privacy threat-modeling tool under subcategories ID.RA-P3/P4/P5 --- one of several recommended tools, not part of the framework's core.}
+  \item Operationalizes \textbf{GDPR Article 25}'s ``data protection by design'' obligation\footnote{\scriptsize ``Personal data'' itself is older --- it dates to Directive 95/46/EC (1995) and was inherited by GDPR.}
 \end{itemize}
 
 \bigskip
@@ -106,7 +108,7 @@ violated and \emph{how}.}
 \begin{tabular}{p{0.22\textwidth}p{0.65\textwidth}}
   \hline
   \textcolor{linddundark}{\textbf{L}inking}
-      & Associating data items to learn about an individual or group \\ \hline
+      & Associating data items or user actions to learn about an individual or group \\ \hline
   \textcolor{linddundark}{\textbf{I}dentifying} & Learning the identity of an individual \\ \hline
   \textcolor{linddundark}{\textbf{N}on-repudiation}
       & Attributing a claim to an individual; loss of plausible deniability \\ \hline
@@ -114,10 +116,10 @@ violated and \emph{how}.}
       & Deducing involvement of an individual through observation \\ \hline
   \textcolor{linddundark}{\textbf{D}ata Disclosure}
       & Excessively collecting, storing, processing or sharing personal data \\ \hline
-  \textcolor{linddundark}{\textbf{U}nawareness / Unintervenability}
-      & Failing to inform or empower the data subject \\ \hline
+  \textcolor{linddundark}{\textbf{U}nawareness \& Unintervenability}
+      & Insufficiently informing, involving, or empowering the data subject \\ \hline
   \textcolor{linddundark}{\textbf{N}on-compliance}
-      & Deviating from privacy law and best practice \\ \hline
+      & Deviating from security/privacy best practice, standards, and legislation \\ \hline
 \end{tabular}}
 
 \vspace{0.8em}
@@ -297,8 +299,8 @@ observation --- even without seeing content.
 \bigskip
 \textbf{PET mitigation.}
 \begin{itemize}
-  \item \textbf{Dandelion++} (BIP-156; deployed in Monero, Grin): hide the
-        originating node by stem-then-fluff propagation
+  \item \textbf{Dandelion++} (deployed in Monero May 2020, Grin): hide the
+        originating node by stem-then-fluff propagation\footnote{\scriptsize Successor to Dandelion (BIP-156); formal anonymity guarantees from Fanti et al., 2018.}
   \item \textbf{Mixnets} (Nym), Tor: anonymize the network layer
   \item \textbf{Encrypted mempools} (Flashbots Protect, SUAVE): hide
         pre-confirmation intent
@@ -434,8 +436,8 @@ standards, and law.
   \textbf{Crossing out}
     & \textcolor{linddundark}{\textbf{Identifying}} of $B$
       --- relayer pays gas
-    & \textcolor{linddundark}{\textbf{Non-compliance}} (OFAC, 2022);
-      relayer trusted not to dox \\ \hline
+    & \textcolor{linddundark}{\textbf{Non-compliance}}: OFAC sanctioned 2022,
+      lifted 2025; relayer trusted not to dox \\ \hline
 \end{tabular}}}
 
 \vspace{0.3em}
@@ -446,14 +448,16 @@ LINDDUN forces you to reason crossing by crossing.}
 % ------------------------------------------------------------
 \begin{frame}{Concrete tradeoffs --- privacy is not free}
 \begin{itemize}
-  \item \textbf{Zcash shielded vs.\ transparent.} Only $\sim$5\% of Zcash
-        transactions are shielded --- proving keys, longer wallet sync, patchy
-        hardware-wallet support. \emph{Privacy lost to UX cost.}
+  \item \textbf{Zcash shielded vs.\ transparent.} Shielded use sat at
+        $\sim$5\% for years (slow sync, proving keys, weak hardware-wallet
+        support); climbed to $\sim$30\% in 2025 once Zashi and unified
+        addresses closed the UX gap.\footnote{\scriptsize Source: The Block / Coin Metrics, late 2025.} \emph{UX is the dominant privacy lever.}
 
   \medskip
-  \item \textbf{Monero ring signatures.} A typical transaction is $\sim$2\,KB
-        vs.\ Bitcoin's $\sim$250 bytes; blockchain growth and verification cost
-        scale up accordingly. \emph{Privacy paid for in bandwidth and storage.}
+  \item \textbf{Monero ring signatures.} A typical transaction is
+        $\sim$1.5\,KB after the Ring~Sig~v3 hard fork (early 2026)\footnote{\scriptsize $\sim$2\,KB before v3; $\sim$13\,KB before Bulletproofs (2018).}
+        vs.\ Bitcoin's $\sim$250 bytes; blockchain growth and verification
+        cost scale up accordingly. \emph{Privacy paid for in bandwidth and storage.}
 
   \medskip
   \item \textbf{Tornado Cash anonymity set.} Stronger privacy requires

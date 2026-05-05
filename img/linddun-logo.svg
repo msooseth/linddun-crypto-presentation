@@ -21,13 +21,13 @@
   </g>
 
   <!-- L: Linking — chain links -->
-  <g transform="translate(156,90)">
+  <g transform="translate(156,170)">
     <ellipse cx="-13" cy="0" rx="22" ry="12" transform="rotate(-30)" class="stroke"/>
     <ellipse cx="13"  cy="0" rx="22" ry="12" transform="rotate(30)"  class="stroke"/>
   </g>
 
   <!-- I: Identifying — fingerprint -->
-  <g transform="translate(280,90)" class="stroke">
+  <g transform="translate(280,170)" class="stroke">
     <ellipse cx="0" cy="0" rx="30" ry="22"/>
     <ellipse cx="0" cy="0" rx="22" ry="15"/>
     <ellipse cx="0" cy="0" rx="14" ry="9"/>
@@ -35,33 +35,33 @@
   </g>
 
   <!-- N: Non-repudiation — signed seal -->
-  <g transform="translate(420,90)">
+  <g transform="translate(420,170)">
     <circle cx="0" cy="0" r="26" class="stroke"/>
     <path d="M -12 1 l 9 11 l 18 -20" class="stroke" stroke-width="6"/>
   </g>
 
   <!-- D: Detecting — eye -->
-  <g transform="translate(622,90)">
+  <g transform="translate(622,170)">
     <path d="M -32 0 q 32 -22 64 0 q -32 22 -64 0 z" class="stroke"/>
     <circle cx="0" cy="0" r="9" class="ink"/>
   </g>
 
-  <!-- D: Data Disclosure — leaking database -->
-  <g transform="translate(824,90)">
-    <ellipse cx="0" cy="-22" rx="22" ry="6" class="stroke"/>
-    <path d="M -22 -22 v 32 a 22 6 0 0 0 44 0 v -32" class="stroke"/>
-    <path d="M -22 -8 a 22 6 0 0 0 44 0" class="stroke"/>
-    <path d="M 16 14 q 6 8 0 16 q -6 -6 0 -16 z" class="ink"/>
+  <!-- D: Data Disclosure — broadcast -->
+  <g transform="translate(824,170)" class="stroke">
+    <circle cx="0" cy="14" r="4.5" class="ink" stroke="none"/>
+    <path d="M -10 6  a 12 12 0 0 1 20 0"/>
+    <path d="M -20 -2 a 22 22 0 0 1 40 0"/>
+    <path d="M -30 -10 a 32 32 0 0 1 60 0"/>
   </g>
 
   <!-- U: Unawareness — question mark -->
-  <g transform="translate(1026,90)">
+  <g transform="translate(1026,170)">
     <path d="M -14 -18 q 0 -16 14 -16 t 14 16 q 0 8 -14 16 v 6" class="stroke" stroke-width="7"/>
     <circle cx="0" cy="22" r="4.5" class="ink"/>
   </g>
 
   <!-- N: Non-compliance — scales -->
-  <g transform="translate(1228,90)" class="stroke">
+  <g transform="translate(1228,170)" class="stroke">
     <line x1="0" y1="-22" x2="0" y2="22"/>
     <circle cx="0" cy="-22" r="3" class="ink" stroke="none"/>
     <line x1="-26" y1="-10" x2="26" y2="-10"/>

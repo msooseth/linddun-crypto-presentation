@@ -62,12 +62,15 @@ matching vocabulary for privacy}
 % ------------------------------------------------------------
 \begin{frame}{The state of privacy in crypto, 2026}
 \begin{itemize}
-  \item \textbf{Roman Storm} convicted in 2025 for writing Tornado Cash ---
-        one count, hung jury on the rest. \emph{Writing privacy code is
-        being prosecuted as a crime.}
-  \item \textbf{Tornado Cash itself}: OFAC-sanctioned 2022, vacated by the
-        5th Circuit 2024, lifted by Treasury 2025. The reversals don't undo
-        the chill on developers.
+  \item \textbf{Roman Storm} (Tornado Cash co-founder/developer) convicted Aug 2025
+        on one count: unlicensed money transmission. Jury hung on the
+        money-laundering and IEEPA-sanctions counts; DOJ is retrying both in
+        Oct 2026. \emph{Writing privacy code is being prosecuted as a crime.}
+  \item \textbf{Tornado Cash itself}: OFAC-sanctioned Aug 2022;
+        \emph{Van Loon v.\ Treasury} (5th Cir., Nov 2024) held OFAC exceeded
+        its authority over immutable smart contracts; Treasury delisted Mar 2025
+        (entity + contracts; co-founder Semenov still SDN). The reversals
+        don't undo the chill on developers.
   \item \textbf{Chain analysis as an industry}: Chainalysis, Elliptic, TRM Labs ---
         cluster addresses on contract, sell to law enforcement, serve subpoenas
   \item \textbf{KYC database leaks}: Ledger (2020), exchange breaches ---
@@ -87,10 +90,12 @@ violated and \emph{how}.}
 \begin{frame}{What is LINDDUN?}
 \begin{itemize}
   \item A privacy threat modeling framework
-  \item Developed at \textbf{KU Leuven} in 2010 by Deng et al.
-  \item Modeled deliberately on the STRIDE security framework
-  \item NIST cites it and the EU's GDPR data protection by design'
-        clause sits over it.
+  \item Developed at \textbf{KU Leuven} by Deng et al.\ (online 2010,
+        \emph{Requirements Engineering} 2011)
+  \item Modeled deliberately on Microsoft's STRIDE security framework
+  \item NIST's Privacy Framework Resource Repository lists LINDDUN as a
+        compatible threat-modeling resource; GDPR Art.~25 (``Data protection
+        by design and by default'') is the legal hook it operationalizes.
 \end{itemize}
 
 \smallskip
@@ -175,7 +180,7 @@ LINDDUN is taught in workshops and used in industry, not just on paper.}
 be clean at one stage and disastrous at another.}
 
 \smallskip
-\footnotesize Adapted from Solove's data-lifecycle taxonomy.
+\footnotesize Adapted from Solove's privacy harms taxonomy (Collection / Processing / Dissemination / Invasion).
 \end{frame}
 
 
@@ -222,8 +227,9 @@ shopping patterns alone, mailing baby coupons before relatives knew.
 \textbf{PET mitigation.}
 \begin{itemize}
   \item \textbf{CoinJoin} (Wasabi, JoinMarket): break the co-spending heuristic
-  \item \textbf{Stealth addresses} (Umbra): each payment
-        lands on a fresh, unlinkable address
+  \item \textbf{Stealth addresses} (Umbra/ERC-5564 on Ethereum;
+        Silent Payments/BIP352 on Bitcoin): each payment lands on a
+        fresh, unlinkable address
 \end{itemize}
 \end{frame}
 
@@ -293,11 +299,12 @@ observation --- even without seeing content.
 \smallskip
 \textbf{PET mitigation.}
 \begin{itemize}
-  \item \textbf{Dandelion++} (deployed in Monero May 2020, Grin): hide the
+  \item \textbf{Dandelion++} (Monero April 2020 v0.16; also Grin): hide the
         originating node by stem-then-fluff propagation
-  \item \textbf{Mixnets} (Nym), Tor: anonymize the network layer
-  \item \textbf{Encrypted mempools} (Flashbots Protect, SUAVE): hide
-        pre-confirmation intent
+  \item \textbf{Mixnets} (Nym, Loopix-based) and \textbf{onion routing} (Tor):
+        anonymize the network layer
+  \item \textbf{Private order flow / encrypted mempools} (Flashbots Protect RPC,
+        BuilderNet TEEs, Shutter): hide pre-confirmation intent
 \end{itemize}
 \end{frame}
 
@@ -319,9 +326,12 @@ personal data.
 \smallskip
 \textbf{PET mitigation.}
 \begin{itemize}
-  \item \textbf{Confidential Transactions} (Bulletproofs): hide amounts while
-        remaining auditable
-  \item \textbf{Zcash shielded pool}, \textbf{Aztec}: hide everything but validity
+  \item \textbf{Confidential Transactions} (Pedersen commitments; modern impls
+        use Bulletproofs+ as the range proof --- Monero, Liquid): hide amounts
+        while remaining auditable
+  \item \textbf{Zcash shielded pool}; \textbf{Aztec Network} (privacy zk-rollup,
+        mainnet ``Ignition'' Nov 2025 --- full programmability pending): hide
+        everything but validity
   \item \textbf{FHE-based rollups} (Fhenix, Inco): smart contracts that
         compute on ciphertext
 \end{itemize}
@@ -371,8 +381,9 @@ the side of privacy: minimization, purpose limitation, erasure.
 \begin{itemize}
   \item \textbf{FATF Travel Rule}: VASPs forced to share counterparty
         personal data --- mandated leakage between regulated wallets
-  \item \textbf{OFAC screening}: enforced after the fact, leaking who was
-        screened, when, and on what address
+  \item \textbf{OFAC screening}: every regulated touchpoint logs an
+        identity~$\leftrightarrow$~address~$\leftrightarrow$~timestamp triple
+        in compliance and analytics pipelines
 \end{itemize}
 \end{frame}
 
@@ -425,8 +436,8 @@ the side of privacy: minimization, purpose limitation, erasure.
   \textbf{Crossing out}
     & \textcolor{linddundark}{\textbf{Identifying}} of $B$
       --- relayer pays gas
-    & \textcolor{linddundark}{\textbf{Non-compliance}}: OFAC sanctioned 2022,
-      lifted 2025; relayer trusted not to dox \\ \hline
+    & \textcolor{linddundark}{\textbf{Non-compliance}}: OFAC sanctioned Aug 2022,
+      delisted Mar 2025 (Semenov still SDN); relayer trusted for metadata privacy \\ \hline
 \end{tabular}}}
 
 \vspace{0.3em}
@@ -437,16 +448,20 @@ LINDDUN forces you to reason crossing by crossing.}
 % ------------------------------------------------------------
 \begin{frame}{Concrete tradeoffs --- privacy is not free}
 \begin{itemize}
-  \item \textbf{Zcash shielded vs.\ transparent.} Shielded use sat at
-        $\sim$5\% for years (slow sync, proving keys, weak hardware-wallet
-        support); climbed to $\sim$30\% in 2025 once Zashi and unified
-        addresses closed the UX gap.\emph{UX is the dominant privacy lever.}
+  \item \textbf{Zcash shielded vs.\ transparent.} Shielded share sat in
+        single digits for years (slow sync, large proving keys, weak
+        hardware-wallet support); shielded supply climbed to $\sim$30\%
+        by late 2025 and shielded transaction share to 40\%+ in early 2026,
+        after Zashi (ECC, 2024) and unified addresses (NU5, May 2022)
+        closed the UX gap. \emph{UX is the dominant privacy lever.}
 
   \medskip
-  \item \textbf{Monero ring signatures.} A typical transaction is
-        $\sim$1.5\,KB after the Ring~Sig~v3 hard fork (early 2026)
-        vs.\ Bitcoin's $\sim$250 bytes; blockchain growth and verification
-        cost scale up accordingly. \emph{Privacy paid for in bandwidth and storage.}
+  \item \textbf{Monero ring signatures.} A typical 2-output transaction is
+        $\sim$1.5--2\,KB under the Bulletproofs+ regime (active since the
+        Aug 2022 ``Fluorine Fermi'' hard fork) vs.\ Bitcoin's $\sim$150--250
+        bytes. FCMP++, expected to hard-fork in mid-2026, will replace ring
+        signatures with full-chain membership proofs.
+        \emph{Privacy paid for in bandwidth and storage.}
 
   \medskip
   \item \textbf{Tornado Cash anonymity set.} Stronger privacy requires
@@ -537,7 +552,7 @@ Bring your own politics.}
         \url{https://link.springer.com/article/10.1007/s00766-010-0115-7}
   \item LINDDUN homepage: \url{https://linddun.org/}
   \item LINDDUN threat types: \url{https://linddun.org/threat-types/}
-  \item NIST Privacy Framework --- LINDDUN integration: \\
+  \item NIST Privacy Framework Resource Repository --- LINDDUN entry: \\
         \url{https://www.nist.gov/privacy-framework/linddun-privacy-threat-modeling-framework}
   \item NIST Privacy Framework v1.0: \\
         \url{https://www.nist.gov/system/files/documents/2021/05/05/NIST-Privacy-Framework-V1.0-Core-PDF.pdf}

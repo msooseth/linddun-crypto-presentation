@@ -5,6 +5,7 @@
 \usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{colortbl}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
@@ -28,7 +29,7 @@
 
 % Mini-icon for harm-slide titles (extracted from the LINDDUN logo)
 \newcommand{\harmicon}[1]{%
-  \raisebox{-0.2\height}{\includegraphics[height=1em]{img/#1}}\hspace{0.35em}%
+  \raisebox{-0.18\height}{\includegraphics[height=0.85em]{img/#1}}\hspace{0.3em}%
 }
 
 \begin{document}
@@ -134,19 +135,26 @@ violated and \emph{how}.}
 \begin{frame}{The 7 privacy harms}
 \centering
 {\arrayrulecolor{lightgray}\large
-\begin{tabular}{p{0.22\textwidth}p{0.65\textwidth}}
+\begin{tabular}{cm{0.22\textwidth}m{0.6\textwidth}}
   \hline
+  \includegraphics[height=0.95em]{img/link.pdf} &
   \textcolor{linddundark}{\textbf{L}inking}
       & Associating data items or user actions to learn about an individual or group \\ \hline
+  \includegraphics[height=0.95em]{img/identify.pdf} &
   \textcolor{linddundark}{\textbf{I}dentifying} & Learning the identity of an individual \\ \hline
+  \includegraphics[height=0.95em]{img/non-repudiatio.pdf} &
   \textcolor{linddundark}{\textbf{N}on-repudiation}
       & Attributing a claim to an individual; loss of plausible deniability \\ \hline
+  \includegraphics[height=0.95em]{img/detectability.pdf} &
   \textcolor{linddundark}{\textbf{D}etecting}
       & Deducing involvement of an individual through observation \\ \hline
+  \includegraphics[height=0.95em]{img/discovery.pdf} &
   \textcolor{linddundark}{\textbf{D}ata Disclosure}
       & Excessively collecting, storing, processing or sharing personal data \\ \hline
+  \includegraphics[height=0.95em]{img/unawareness.pdf} &
   \textcolor{linddundark}{\textbf{U}nawareness \& Unintervenability}
       & Insufficiently informing, involving, or empowering the data subject \\ \hline
+  \includegraphics[height=0.95em]{img/non-comliance.pdf} &
   \textcolor{linddundark}{\textbf{N}on-compliance}
       & Deviating from security/privacy best practice, standards, and legislation \\ \hline
 \end{tabular}}

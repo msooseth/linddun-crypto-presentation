@@ -227,9 +227,8 @@ shopping patterns alone, mailing baby coupons before relatives knew.
 \textbf{PET mitigation.}
 \begin{itemize}
   \item \textbf{CoinJoin} (Wasabi, JoinMarket): break the co-spending heuristic
-  \item \textbf{Stealth addresses} (Umbra/ERC-5564 on Ethereum;
-        Silent Payments/BIP352 on Bitcoin): each payment lands on a
-        fresh, unlinkable address
+  \item \textbf{Stealth addr} (ERC-5564 on Eth; BIP352 on BC): each payment on
+        fresh addr
 \end{itemize}
 \end{frame}
 
@@ -299,10 +298,7 @@ observation --- even without seeing content.
 \smallskip
 \textbf{PET mitigation.}
 \begin{itemize}
-  \item \textbf{Dandelion++} (Monero v0.16 ``Nitrogen Nebula'', May 2020;
-        Grin uses a Dandelion variant): hide the originating node by
-        stem-then-fluff propagation
-  \item \textbf{Mixnets} (Nym, Loopix-based) and \textbf{onion routing} (Tor):
+  \item \textbf{Mixnets} (Nym)  and \textbf{onion routing} (Tor):
         anonymize the network layer
   \item \textbf{Private order flow} (Flashbots Protect RPC: bypass the public
         mempool), \textbf{encrypted mempools} (Shutter, threshold encryption),
@@ -331,8 +327,7 @@ personal data.
   \item \textbf{Confidential Transactions} (Pedersen commitments; Monero uses
         Bulletproofs+ as the range proof, Liquid still uses Borromean range
         proofs): hide amounts while remaining auditable
-  \item \textbf{Zcash shielded pool}; \textbf{Aztec Network} (privacy zk-rollup,
-        mainnet ``Ignition'' Nov 2025 --- full programmability pending): hide
+  \item \textbf{Zcash shielded pool}; \textbf{Aztec Network} (zk-rollup): hide
         everything but validity
   \item \textbf{FHE-based rollups} (Fhenix, Inco): smart contracts that
         compute on ciphertext

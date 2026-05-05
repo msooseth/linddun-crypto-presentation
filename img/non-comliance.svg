@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="27.384375mm"
+   height="19.645313mm"
+   viewBox="0 0 27.384375 19.645313"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   sodipodi:docname="non-comliance.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.88818042"
+     inkscape:cx="51.791279"
+     inkscape:cy="37.717562"
+     inkscape:window-width="1912"
+     inkscape:window-height="2112"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-91.281242,-138.64166)">
+    <g
+       transform="matrix(0.396875,0,0,0.396875,104.97343,148.56354)"
+       class="stroke"
+       id="g23"
+       style="fill:none;stroke:#a0a0a0;stroke-width:5;stroke-linecap:round;stroke-linejoin:round">
+      <line
+         x1="0"
+         y1="-22"
+         x2="0"
+         y2="22"
+         id="line17" />
+      <circle
+         cx="0"
+         cy="-22"
+         r="3"
+         class="ink"
+         stroke="none"
+         id="circle18"
+         style="fill:#a0a0a0" />
+      <line
+         x1="-26"
+         y1="-10"
+         x2="26"
+         y2="-10"
+         id="line18" />
+      <line
+         x1="-26"
+         y1="-10"
+         x2="-30"
+         y2="6"
+         id="line19" />
+      <line
+         x1="-26"
+         y1="-10"
+         x2="-22"
+         y2="6"
+         id="line20" />
+      <line
+         x1="26"
+         y1="-10"
+         x2="30"
+         y2="6"
+         id="line21" />
+      <line
+         x1="26"
+         y1="-10"
+         x2="22"
+         y2="6"
+         id="line22" />
+      <path
+         d="m -32,6 q 6,7 12,0"
+         id="path22" />
+      <path
+         d="m 20,6 q 6,7 12,0"
+         id="path23" />
+      <line
+         x1="-12"
+         y1="22"
+         x2="12"
+         y2="22"
+         id="line23" />
+    </g>
+  </g>
+</svg>

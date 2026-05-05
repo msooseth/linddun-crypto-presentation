@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="25.796875mm"
+   height="19.446875mm"
+   viewBox="0 0 25.796875 19.446875"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   sodipodi:docname="identify2.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.88818042"
+     inkscape:cx="-37.154613"
+     inkscape:cy="282.03729"
+     inkscape:window-width="1912"
+     inkscape:window-height="2112"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-114.56458,-73.818749)">
+    <g
+       transform="matrix(0.396875,0,0,0.396875,127.46302,83.542187)"
+       class="stroke"
+       id="g12"
+       style="fill:none;stroke:#a0a0a0;stroke-width:5;stroke-linecap:round;stroke-linejoin:round">
+      <ellipse
+         cx="0"
+         cy="0"
+         rx="30"
+         ry="22"
+         id="ellipse9" />
+      <ellipse
+         cx="0"
+         cy="0"
+         rx="22"
+         ry="15"
+         id="ellipse10" />
+      <ellipse
+         cx="0"
+         cy="0"
+         rx="14"
+         ry="9"
+         id="ellipse11" />
+      <ellipse
+         cx="0"
+         cy="0"
+         rx="5"
+         ry="3"
+         class="ink"
+         stroke="none"
+         id="ellipse12"
+         style="fill:#a0a0a0" />
+    </g>
+  </g>
+</svg>

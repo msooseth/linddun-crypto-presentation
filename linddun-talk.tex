@@ -69,8 +69,8 @@ matching vocabulary for privacy}
   \item \textbf{Tornado Cash itself}: OFAC-sanctioned Aug 2022;
         \emph{Van Loon v.\ Treasury} (5th Cir., Nov 2024) held OFAC exceeded
         its authority over immutable smart contracts; Treasury delisted Mar 2025
-        (entity + contracts; co-founder Semenov still SDN). The reversals
-        don't undo the chill on developers.
+        (entity + contracts; co-founder Semenov still SDN under the DPRK
+        sanctions program). The reversals don't undo the chill on developers.
   \item \textbf{Chain analysis as an industry}: Chainalysis, Elliptic, TRM Labs ---
         cluster addresses on contract, sell to law enforcement, serve subpoenas
   \item \textbf{KYC database leaks}: Ledger (2020), exchange breaches ---
@@ -90,9 +90,9 @@ violated and \emph{how}.}
 \begin{frame}{What is LINDDUN?}
 \begin{itemize}
   \item A privacy threat modeling framework
-  \item Developed at \textbf{KU Leuven} by Deng et al.\ (online 2010,
-        \emph{Requirements Engineering} 2011)
-  \item Modeled deliberately on Microsoft's STRIDE security framework
+  \item Developed at \textbf{KU Leuven} by Deng et al.\
+        (\emph{Requirements Engineering} 16:3--32, 2011)
+  \item Explicitly analogous to Microsoft's STRIDE security framework
   \item NIST's Privacy Framework Resource Repository lists LINDDUN as a
         compatible threat-modeling resource; GDPR Art.~25 (``Data protection
         by design and by default'') is the legal hook it operationalizes.
@@ -299,12 +299,14 @@ observation --- even without seeing content.
 \smallskip
 \textbf{PET mitigation.}
 \begin{itemize}
-  \item \textbf{Dandelion++} (Monero April 2020 v0.16; also Grin): hide the
-        originating node by stem-then-fluff propagation
+  \item \textbf{Dandelion++} (Monero v0.16 ``Nitrogen Nebula'', May 2020;
+        Grin uses a Dandelion variant): hide the originating node by
+        stem-then-fluff propagation
   \item \textbf{Mixnets} (Nym, Loopix-based) and \textbf{onion routing} (Tor):
         anonymize the network layer
-  \item \textbf{Private order flow / encrypted mempools} (Flashbots Protect RPC,
-        BuilderNet TEEs, Shutter): hide pre-confirmation intent
+  \item \textbf{Private order flow} (Flashbots Protect RPC: bypass the public
+        mempool), \textbf{encrypted mempools} (Shutter, threshold encryption),
+        \textbf{TEE-based building} (BuilderNet): hide pre-confirmation intent
 \end{itemize}
 \end{frame}
 
@@ -326,9 +328,9 @@ personal data.
 \smallskip
 \textbf{PET mitigation.}
 \begin{itemize}
-  \item \textbf{Confidential Transactions} (Pedersen commitments; modern impls
-        use Bulletproofs+ as the range proof --- Monero, Liquid): hide amounts
-        while remaining auditable
+  \item \textbf{Confidential Transactions} (Pedersen commitments; Monero uses
+        Bulletproofs+ as the range proof, Liquid still uses Borromean range
+        proofs): hide amounts while remaining auditable
   \item \textbf{Zcash shielded pool}; \textbf{Aztec Network} (privacy zk-rollup,
         mainnet ``Ignition'' Nov 2025 --- full programmability pending): hide
         everything but validity
@@ -437,7 +439,7 @@ the side of privacy: minimization, purpose limitation, erasure.
     & \textcolor{linddundark}{\textbf{Identifying}} of $B$
       --- relayer pays gas
     & \textcolor{linddundark}{\textbf{Non-compliance}}: OFAC sanctioned Aug 2022,
-      delisted Mar 2025 (Semenov still SDN); relayer trusted for metadata privacy \\ \hline
+      delisted Mar 2025 (Semenov still SDN under DPRK program); relayer trusted for metadata privacy \\ \hline
 \end{tabular}}}
 
 \vspace{0.3em}
@@ -459,8 +461,8 @@ LINDDUN forces you to reason crossing by crossing.}
   \item \textbf{Monero ring signatures.} A typical 2-output transaction is
         $\sim$1.5--2\,KB under the Bulletproofs+ regime (active since the
         Aug 2022 ``Fluorine Fermi'' hard fork) vs.\ Bitcoin's $\sim$150--250
-        bytes. FCMP++, expected to hard-fork in mid-2026, will replace ring
-        signatures with full-chain membership proofs.
+        bytes. FCMP++, currently in beta stressnet, will (when activated)
+        replace ring signatures with full-chain membership proofs.
         \emph{Privacy paid for in bandwidth and storage.}
 
   \medskip
@@ -564,7 +566,7 @@ Bring your own politics.}
         \url{https://datatracker.ietf.org/doc/id/draft-hansen-privacy-terminology-00.html}
   \item LINDDUN 2015 threat-modeling guide: \\
         \url{https://www.cs.kuleuven.be/publicaties/rapporten/cw/CW685.pdf}
-  \item Solove, \emph{A Taxonomy of Privacy}, U. Pa. L. Rev. 154:477, 2005. \\
+  \item Solove, \emph{A Taxonomy of Privacy}, U. Pa. L. Rev. 154:477, 2006. \\
         \url{https://scholarship.law.upenn.edu/penn_law_review/vol154/iss3/1/}
   \item Duhigg, \emph{How Companies Learn Your Secrets} (Target pregnancy
         prediction), New York Times, 2012. \\

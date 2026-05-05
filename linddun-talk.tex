@@ -16,7 +16,6 @@
 \author{Daniel Calderon, Mate Soos}
 \institute{}
 \date{\today}
-\titlegraphic{\hfill\includegraphics[height=1.6cm]{img/linddun-logo.pdf}\hspace*{0.4cm}}
 
 % Small grey logo in the top-right of every non-title frame
 \addtobeamertemplate{frametitle}{}{%
@@ -30,7 +29,14 @@
 \begin{document}
 
 % ------------------------------------------------------------
-\frame{\titlepage}
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=south east, xshift=-0.6cm, yshift=0.5cm]
+    at (current page.south east)
+    {\includegraphics[height=1.4cm]{img/linddun-logo-grey.pdf}};
+\end{tikzpicture}
+\end{frame}
 
 % ------------------------------------------------------------
 \begin{frame}{Why this talk?}

@@ -237,77 +237,68 @@ Soft PETs ask you to trust the operator.}
 
 % ------------------------------------------------------------
 \begin{frame}{\harmicon{link.pdf}1. Linking}
-\textbf{Definition.} Associating data items or actions to learn about an
-individual or group --- without necessarily knowing who they are.
+\textbf{Definition.} Associating data or actions to learn about an
+individual --- without necessarily knowing who they are.
 
 \smallskip
-\textbf{Classic example.} Target identified pregnant customers from
-shopping patterns alone, mailing baby coupons before relatives knew.
-\emph{No name, no PII --- just linked records.}
-
-\textbf{Crypto example.} Blockchain analysis firms cluster addresses by:
-\begin{itemize}
-  \item co-spending heuristics (multiple inputs $\Rightarrow$ same owner)
-  \item address reuse, dust attacks, timing correlation
-  \item linking on-chain to off-chain (ENS, exchange deposits, broadcasting IP)
-\end{itemize}
+\textbf{Real-world.} Target identified pregnant customers from shopping
+patterns and mailed baby coupons before relatives knew. \emph{No name,
+no PII --- just linked records.}
 
 \smallskip
-\textbf{PET mitigation.}
-\begin{itemize}
-  \item \textbf{CoinJoin} (Wasabi, JoinMarket): break the co-spending heuristic
-  \item \textbf{Stealth addr} (ERC-5564 on Eth; BIP352 on BC): each payment on
-        fresh addr
-\end{itemize}
+\textbf{Crypto.} Chain-analysis clustering: co-spending heuristics,
+address reuse, linking on-chain activity to off-chain identifiers (ENS,
+exchange deposits, IP).
+
+\smallskip
+\textbf{Mitigations.} \textbf{CoinJoin} (Wasabi, JoinMarket) breaks
+co-spending; \textbf{stealth addresses} (BIP352, ERC-5564) put each
+payment on a fresh address.
 \end{frame}
 
 % ------------------------------------------------------------
 \begin{frame}{\harmicon{identify.pdf}2. Identifying}
-\textbf{Definition.} Learning the identity of an individual --- through leaks,
-deduction, or inference from supposedly pseudonymous data.
+\textbf{Definition.} Learning the identity of an individual from
+nominally pseudonymous data.
 
 \smallskip
-\textbf{Crypto example.}
-\begin{itemize}
-  \item KYC at a centralized exchange ties a real identity to a deposit address
-  \item One identified address $\Rightarrow$ entire on-chain history retroactively deanonymized
-  \item ENS names, NFT profile pictures, public donation addresses --- self-doxxing
-\end{itemize}
+\textbf{Real-world.} \textbf{AOL search log leak (2006)}: 658k
+``anonymized'' search histories released; NYT identified user
+\texttt{4417749} as Thelma Arnold within days. \emph{Pseudonyms are
+not anonymity.}
 
 \smallskip
-\textbf{PET mitigation.}
-\begin{itemize}
-  \item \textbf{zk-SNARKs} (Zcash shielded pool, Aztec): prove a valid transaction
-        without revealing sender, recipient, or amount
-  \item \textbf{Ring signatures} (Monero): one of $n$ signers ---
-        hidden in an anonymity set
-  \item \textbf{Anonymous creds}: prove ``I can to vote in this DAO'' without revealing which member you are
-\end{itemize}
+\textbf{Crypto.} One KYC'd exchange deposit ties a real identity to an
+address $\Rightarrow$ the entire on-chain history is retroactively
+deanonymized. ENS names and NFT PFPs are self-inflicted.
+
+\smallskip
+\textbf{Mitigations.} \textbf{zk-SNARKs} (Zcash, Aztec) hide sender,
+recipient, amount; \textbf{ring signatures} (Monero) hide in an
+anonymity set; \textbf{anon. creds} prove eligibility, not identity.
 \end{frame}
 
 % ------------------------------------------------------------
 \begin{frame}{\harmicon{non-repudiatio.pdf}3. Non-repudiation}
-\textbf{Definition.} Being able to attribute a claim to an individual ---
+\textbf{Definition.} Attributing a claim to an individual ---
 eliminating plausible deniability.
 
 \smallskip
-\textbf{Crypto example.}
-\begin{itemize}
-  \item Every signed transaction is permanent, public evidence:
-        a donation, a DAO vote, an NFT mint
-  \item Donate to a politically inconvenient cause --- the receipt lives forever
-  \item DAO votes are cryptographically attributable, even years later, in
-        jurisdictions where the topic later becomes illegal
-\end{itemize}
+\textbf{Real-world.} \textbf{Nebraska abortion case (2022)}: Meta
+surrendered Facebook Messenger DMs between a mother and her 17-year-old
+daughter under warrant; both pleaded guilty. \emph{Messages they
+thought were ephemeral became durable courtroom evidence.}
 
 \smallskip
-\textbf{PET mitigation.}
-\begin{itemize}
-  \item \textbf{Ring signatures} provide \emph{deniable} signing ---
-        ``one of these $n$ keys signed it''
-  \item \textbf{Shielded transactions} (Zcash) leave no public attribution
-  \item \textbf{ZK voting} (Semaphore, MACI): prove eligibility, not identity
-\end{itemize}
+\textbf{Crypto.} Every signed transaction is permanent, public evidence
+--- a donation, a DAO vote, an NFT mint --- attributable years later
+in a jurisdiction where the topic becomes illegal.
+
+\smallskip
+\textbf{Mitigations.} \textbf{Ring signatures} are deniable (``one of
+$n$ keys signed it''); \textbf{shielded transactions} (Zcash) leave
+no public attribution; \textbf{ZK voting} (Semaphore, MACI) proves
+eligibility, not identity.
 \end{frame}
 
 % ------------------------------------------------------------
@@ -316,100 +307,90 @@ eliminating plausible deniability.
 observation --- even without seeing content.
 
 \smallskip
-\textbf{Crypto example.}
-\begin{itemize}
-  \item \emph{That} a transaction occurred is itself sensitive ---
-        the mempool reveals intent before confirmation
-  \item Dust attacks: send tiny amounts to probe whether an address is active
-  \item Network layer: observe which IP first relays a transaction
-\end{itemize}
+\textbf{Real-world.} \textbf{Strava heatmap (2018)}: aggregated
+``anonymous'' fitness data exposed perimeters and patrol routes of
+secret US military bases in Syria, Niger, Afghanistan. \emph{Metadata
+alone was the breach.}
 
 \smallskip
-\textbf{PET mitigation.}
-\begin{itemize}
-  \item \textbf{Mixnets} (Nym)  and \textbf{onion routing} (Tor):
-        anonymize the network layer
-  \item \textbf{Private order flow} (Flashbots Protect RPC: bypass the public
-        mempool), \textbf{encrypted mempools} (Shutter, threshold encryption),
-        \textbf{TEE-based building} (BuilderNet): hide pre-confirmation intent
-\end{itemize}
+\textbf{Crypto.} \emph{That} a transaction occurred is sensitive:
+the mempool reveals intent before confirmation; dust attacks probe
+whether an address is active.
+
+\smallskip
+\textbf{Mitigations.} \textbf{Mixnets} (Nym), \textbf{onion routing}
+(Tor) anonymize the network layer; \textbf{private order flow}
+(Flashbots Protect), \textbf{encrypted mempools} (Shutter), and
+\textbf{TEE building} (BuilderNet) hide pre-confirmation intent.
 \end{frame}
 
 % ------------------------------------------------------------
 \begin{frame}{\harmicon{discovery.pdf}5. Data Disclosure}
-\textbf{Definition.} Excessively collecting, storing, processing, or sharing
-personal data.
+\textbf{Definition.} Excessively collecting, storing, processing, or
+sharing personal data.
 
 \smallskip
-\textbf{Crypto example.}
-\begin{itemize}
-  \item Public blockchains disclose \emph{everything} by design: every amount,
-        every counterparty, every smart-contract state, forever, to everyone
-  \item This is the polar opposite of \emph{data minimization}, the foundational
-        privacy principle
-  \item Even ``layer 2'' rollups typically post all data back to L1
-\end{itemize}
+\textbf{Real-world.} \textbf{Cambridge Analytica (2018)}: a single
+``personality quiz'' app harvested $\sim$87M Facebook profiles ---
+friends-of-respondents included --- and repurposed them for political
+microtargeting. \emph{Scope dwarfed any plausible purpose.}
 
 \smallskip
-\textbf{PET mitigation.}
-\begin{itemize}
-  \item \textbf{Confidential Transactions} (Pedersen commitments; Monero uses
-        Bulletproofs+ as the range proof, Liquid still uses Borromean range
-        proofs): hide amounts while remaining auditable
-  \item \textbf{Zcash shielded pool}; \textbf{Aztec Network} (zk-rollup): hide
-        everything but validity
-  \item \textbf{FHE for smart contracts} (Fhenix CoFHE, Inco): compute on
-        ciphertext
-\end{itemize}
+\textbf{Crypto.} Public blockchains disclose \emph{everything} by
+design: every amount, counterparty, contract state, forever, to
+everyone --- the opposite of data minimization.
+
+\smallskip
+\textbf{Mitigations.} \textbf{Confidential Transactions} (Pedersen
+commitments, Bulletproofs+) hide amounts; \textbf{Zcash}/\textbf{Aztec}
+hide everything but validity; \textbf{FHE} (Fhenix, Inco) computes on
+ciphertext.
 \end{frame}
 
 % ------------------------------------------------------------
 \begin{frame}{\harmicon{unawareness.pdf}6. Unawareness \& Unintervenability}
-\textbf{Definition.} Failing to inform or empower the data subject about
-how their data is collected and used.
+\textbf{Definition.} Failing to inform or empower the data subject
+about how their data is collected and used.
 
 \smallskip
-\textbf{Crypto example.}
-\begin{itemize}
-    \item Most users do not realize the \emph{implications} that their entire transaction
-        history is public, queryable, and permanent
-  \item No ``delete'' button --- on-chain data is immutable
-  \item No realistic ``right to be forgotten'' --- in direct conflict with
-        GDPR Article 17
-\end{itemize}
+\textbf{Real-world.} \textbf{TikTok, €345M Irish DPC fine (2023)}:
+13--17-year-olds' accounts were \emph{public by default}; the signup
+flow steered teens past the privacy toggle. They did not understand
+strangers worldwide could see their videos and followers.
 
 \smallskip
-\textbf{PET mitigation.}
-\begin{itemize}
-  \item Wallet UX with \textbf{privacy scoring} (``this transaction reveals
-        X to public observers'')
-  \item \textbf{Selective disclosure} via ZK: user controls who sees what
-  \item Off-chain personal data with on-chain commitments only ---
-        ``forgetting'' becomes deleting the off-chain record
-\end{itemize}
+\textbf{Crypto.} Most users do not realize their entire on-chain
+history is public, queryable, permanent. No ``delete'' button ---
+direct conflict with GDPR Art.~17.
+
+\smallskip
+\textbf{Mitigations.} Wallet UX with \textbf{privacy scoring};
+\textbf{selective disclosure} via ZK (user picks who sees what);
+\textbf{off-chain data with on-chain commitments} so ``forgetting''
+deletes the off-chain record.
 \end{frame}
 
 % ------------------------------------------------------------
 \begin{frame}{\harmicon{non-comliance.pdf}7. Non-compliance}
-\textbf{Definition.} Deviating from privacy law, standards, and best practice.
+\textbf{Definition.} Deviating from privacy law, standards, and best
+practice.
 
 \smallskip
-\textbf{Which regulator?} Not all regulators pull in the same direction.
+\textbf{Real-world.} \textbf{Meta, €1.2B Irish DPC fine (2023)} ---
+the largest GDPR fine to date, for transferring EU user data to the US
+after \emph{Schrems II} struck down the legal basis. \emph{``Standard
+contractual clauses'' did not save them.}
 
 \smallskip
-The \textbf{Data Protection Agency (DPA)} enforces GDPR and is broadly on
-the side of privacy: minimization, purpose limitation, erasure.
+\textbf{Crypto.} Some compliance regimes \emph{create} privacy harms:
+\textbf{FATF Travel Rule} forces VASPs to share counterparty personal
+data; \textbf{OFAC screening} logs an
+identity~$\leftrightarrow$~address~$\leftrightarrow$~timestamp triple
+at every regulated touchpoint.
 
 \smallskip
-\textbf{Other regulators have different priorities}, and some of their
-compliance requirements create privacy tensions:
-\begin{itemize}
-  \item \textbf{FATF Travel Rule}: VASPs forced to share counterparty
-        personal data --- mandated leakage between regulated wallets
-  \item \textbf{OFAC screening}: every regulated touchpoint logs an
-        identity~$\leftrightarrow$~address~$\leftrightarrow$~timestamp triple
-        in compliance and analytics pipelines
-\end{itemize}
+\textit{DPAs push minimization; FinCrime regulators push maximization
+--- ``compliance'' alone does not tell you which.}
 \end{frame}
 
 % ------------------------------------------------------------
@@ -609,6 +590,23 @@ Bring your own politics.}
   \item Duhigg, \emph{How Companies Learn Your Secrets} (Target pregnancy
         prediction), New York Times, 2012. \\
         \url{https://www.nytimes.com/2012/02/19/magazine/shopping-habits.html}
+  \item Barbaro \& Zeller, \emph{A Face Is Exposed for AOL Searcher
+        No.~4417749}, New York Times, 2006. \\
+        \url{https://www.nytimes.com/2006/08/09/technology/09aol.html}
+  \item Hsu, \emph{Facebook turned over teen's DMs to Nebraska police
+        in abortion case}, Washington Post, 2022. \\
+        \url{https://www.washingtonpost.com/technology/2022/08/12/nebraska-abortion-case-facebook/}
+  \item Hern, \emph{Fitness tracking app Strava gives away location of
+        secret US army bases}, The Guardian, 2018. \\
+        \url{https://www.theguardian.com/world/2018/jan/28/fitness-tracking-app-gives-away-location-of-secret-us-army-bases}
+  \item Cadwalladr \& Graham-Harrison, \emph{Revealed: 50 million
+        Facebook profiles harvested for Cambridge Analytica}, The
+        Guardian, 2018. \\
+        \url{https://www.theguardian.com/news/2018/mar/17/cambridge-analytica-facebook-influence-us-election}
+  \item Irish DPC, \emph{Decision in TikTok GDPR investigation}, 2023. \\
+        \url{https://www.dataprotection.ie/en/news-media/press-releases/dpc-announces-345-million-euro-fine-tiktok}
+  \item Irish DPC, \emph{Decision on Meta EU--US data transfers}, 2023. \\
+        \url{https://www.dataprotection.ie/en/news-media/press-releases/Data-Protection-Commission-announces-conclusion-of-inquiry-into-Meta-Ireland}
 \end{itemize}
 \end{frame}
 

@@ -12,6 +12,8 @@
 
 \usetheme{metropolis}
 
+\definecolor{linddundark}{rgb}{0.0, 0.4, 0.0}
+
 \title{Naming the Harm}
 \subtitle{A privacy threat vocabulary for cypherpunks}
 \author{Daniel Calderon, Mate Soos}
@@ -42,6 +44,33 @@
     at (current page.south east)
     {\includegraphics[height=1.4cm]{img/linddun-logo-grey.pdf}};
 \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{The state of privacy in crypto, 2026}
+\begin{itemize}
+  \item \textbf{Roman Storm} (Tornado Cash co-founder/developer) convicted Aug 2025 for
+        unlicensed money transmission. Jury hung on the
+        money-laundering and IEEPA-sanctions counts;
+        \emph{Writing privacy code is being prosecuted as a crime.}
+  \item \textbf{Tornado Cash}: OFAC-sanctioned Aug 2022;
+        in 2024 held OFAC exceeded
+        its authority over smart contracts; Treasury delisted 2025
+        (Semenov still SDN under the DPRK
+sanctions program). \emph{The reversals don't undo the chill on developers}
+  \item \textbf{Chain analysis as an industry}: Chainalysis, Elliptic, TRM Labs ---
+        provide clustering and attribution services to exchanges, regulators, and law enforcement
+    \item \textbf{KYC leaks}: Ledger \& exchange breaches ---
+        real identities tied to on-chain history
+  % \item \textbf{Doxxing-by-default}: post your ENS to Twitter, expose
+  %       your full transaction history forever
+  \item \textbf{Mempool surveillance}: MEV searchers and front-runners
+        watch every pending transaction
+\end{itemize}
+
+\vfill
+\textit{We need a precise way to talk about \emph{which} privacy property is
+violated and \emph{how}.}
 \end{frame}
 
 % ------------------------------------------------------------
@@ -79,33 +108,6 @@
 \vfill
 \textit{Cypherpunks already think hard about security; LINDDUN is the
 matching vocabulary for privacy}
-\end{frame}
-
-% ------------------------------------------------------------
-\begin{frame}{The state of privacy in crypto, 2026}
-\begin{itemize}
-  \item \textbf{Roman Storm} (Tornado Cash co-founder/developer) convicted Aug 2025 for
-        unlicensed money transmission. Jury hung on the
-        money-laundering and IEEPA-sanctions counts;
-        \emph{Writing privacy code is being prosecuted as a crime.}
-  \item \textbf{Tornado Cash}: OFAC-sanctioned Aug 2022;
-        in 2024 held OFAC exceeded
-        its authority over smart contracts; Treasury delisted 2025
-        (Semenov still SDN under the DPRK
-sanctions program). \emph{The reversals don't undo the chill on developers}
-  \item \textbf{Chain analysis as an industry}: Chainalysis, Elliptic, TRM Labs ---
-        provide clustering and attribution services to exchanges, regulators, and law enforcement
-    \item \textbf{KYC leaks}: Ledger \& exchange breaches ---
-        real identities tied to on-chain history
-  % \item \textbf{Doxxing-by-default}: post your ENS to Twitter, expose
-  %       your full transaction history forever
-  \item \textbf{Mempool surveillance}: MEV searchers and front-runners
-        watch every pending transaction
-\end{itemize}
-
-\vfill
-\textit{We need a precise way to talk about \emph{which} privacy property is
-violated and \emph{how}.}
 \end{frame}
 
 % ------------------------------------------------------------
@@ -175,7 +177,6 @@ be clean at one stage and disastrous at another.}
 
 
 % ------------------------------------------------------------
-\definecolor{linddundark}{rgb}{0.0, 0.4, 0.0}
 \begin{frame}{The 7 privacy harms}
 \centering
 {\arrayrulecolor{lightgray}\large
@@ -208,6 +209,10 @@ be clean at one stage and disastrous at another.}
 \end{frame}
 
 % ------------------------------------------------------------
+% Dedicated PETs slide commented out: each per-harm slide already names
+% the relevant PET, so this overview was redundant. Restore by removing
+% the \iffalse ... \fi wrapper.
+\iffalse
 \begin{frame}{Privacy-Enhancing Technologies (PETs)}
 \textbf{Hard PETs} --- assume the adversary \emph{is} the third party; minimize data at source:
 \begin{itemize}
@@ -228,6 +233,7 @@ be clean at one stage and disastrous at another.}
 \textit{The cypherpunk default is hard PETs --- and crypto is full of them.
 Soft PETs ask you to trust the operator.}
 \end{frame}
+\fi
 
 % ------------------------------------------------------------
 \begin{frame}{\harmicon{link.pdf}1. Linking}
@@ -508,6 +514,11 @@ what you are trading.}
 \end{frame}
 
 % ------------------------------------------------------------
+% "Privacy engineering" boxed quote commented out: it interrupted the
+% run-up from tradeoffs to limitations to takeaways. Restore by
+% removing the \iffalse ... \fi wrapper, or relocate as a section
+% divider before "Workshop cards" if you want to keep it.
+\iffalse
 \begin{frame}{}
 \vfill
 \centering
@@ -524,6 +535,7 @@ using both \textbf{technical} and organizational processes.
 \end{minipage}}
 \vfill
 \end{frame}
+\fi
 
 % ------------------------------------------------------------
 \begin{frame}{What LINDDUN does \emph{not} model}

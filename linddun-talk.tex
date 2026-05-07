@@ -13,6 +13,7 @@
 \usetheme{metropolis}
 
 \definecolor{linddundark}{rgb}{0.0, 0.4, 0.0}
+\definecolor{linddunpurple}{rgb}{0.45, 0.15, 0.60}
 
 \title{Naming the Harm}
 \subtitle{A privacy threat vocabulary for cypherpunks}
@@ -237,65 +238,65 @@ Soft PETs ask you to trust the operator.}
 
 % ------------------------------------------------------------
 \begin{frame}{\harmicon{link.pdf}1. Linking}
-\textbf{Definition.} Associating data or actions to learn about an
+\textcolor{linddunpurple}{\textbf{Definition.}} Associating data or actions to learn about an
 individual --- without necessarily knowing who they are.
 
 \smallskip
-\textbf{Real-world.} Target identified pregnant customers from shopping
+\textcolor{linddunpurple}{\textbf{Real-world.}} Target identified pregnant customers from shopping
 patterns and mailed baby coupons before relatives knew. \emph{No name,
 no PII --- just linked records.}
 
 \smallskip
-\textbf{Crypto.} Chain-analysis clustering: co-spending heuristics,
+\textcolor{linddunpurple}{\textbf{Crypto.}} Chain-analysis clustering: co-spending heuristics,
 address reuse, linking on-chain activity to off-chain identifiers (ENS,
 exchange deposits, IP).
 
 \smallskip
-\textbf{Mitigations.} \textbf{CoinJoin} (Wasabi, JoinMarket) breaks
+\textcolor{linddunpurple}{\textbf{Mitigations.}} \textbf{CoinJoin} (Wasabi, JoinMarket) breaks
 co-spending; \textbf{stealth addresses} (BIP352, ERC-5564) put each
 payment on a fresh address.
 \end{frame}
 
 % ------------------------------------------------------------
 \begin{frame}{\harmicon{identify.pdf}2. Identifying}
-\textbf{Definition.} Learning the identity of an individual from
+\textcolor{linddunpurple}{\textbf{Definition.}} Learning the identity of an individual from
 nominally pseudonymous data.
 
 \smallskip
-\textbf{Real-world.} \textbf{AOL search log leak (2006)}: 658k
+\textcolor{linddunpurple}{\textbf{Real-world.}} \textbf{AOL search log leak (2006)}: 658k
 ``anonymized'' search histories released; NYT identified user
 \texttt{4417749} as Thelma Arnold within days. \emph{Pseudonyms are
 not anonymity.}
 
 \smallskip
-\textbf{Crypto.} One KYC'd exchange deposit ties a real identity to an
+\textcolor{linddunpurple}{\textbf{Crypto.}} One KYC'd exchange deposit ties a real identity to an
 address $\Rightarrow$ the entire on-chain history is retroactively
 deanonymized. ENS names and NFT PFPs are self-inflicted.
 
 \smallskip
-\textbf{Mitigations.} \textbf{zk-SNARKs} (Zcash, Aztec) hide sender,
+\textcolor{linddunpurple}{\textbf{Mitigations.}} \textbf{zk-SNARKs} (Zcash, Aztec) hide sender,
 recipient, amount; \textbf{ring signatures} (Monero) hide in an
 anonymity set; \textbf{anon. creds} prove eligibility, not identity.
 \end{frame}
 
 % ------------------------------------------------------------
 \begin{frame}{\harmicon{non-repudiatio.pdf}3. Non-repudiation}
-\textbf{Definition.} Attributing a claim to an individual ---
+\textcolor{linddunpurple}{\textbf{Definition.}} Attributing a claim to an individual ---
 eliminating plausible deniability.
 
 \smallskip
-\textbf{Real-world.} \textbf{Nebraska abortion case (2022)}: Meta
+\textcolor{linddunpurple}{\textbf{Real-world.}} \textbf{Nebraska abortion case (2022)}: Meta
 surrendered Facebook Messenger DMs between a mother and her 17-year-old
 daughter under warrant; both pleaded guilty. \emph{Messages they
 thought were ephemeral became durable courtroom evidence.}
 
 \smallskip
-\textbf{Crypto.} Every signed transaction is permanent, public evidence
+\textcolor{linddunpurple}{\textbf{Crypto.}} Every signed transaction is permanent, public evidence
 --- a donation, a DAO vote, an NFT mint --- attributable years later
 in a jurisdiction where the topic becomes illegal.
 
 \smallskip
-\textbf{Mitigations.} \textbf{Ring signatures} are deniable (``one of
+\textcolor{linddunpurple}{\textbf{Mitigations.}} \textbf{Ring signatures} are deniable (``one of
 $n$ keys signed it''); \textbf{shielded transactions} (Zcash) leave
 no public attribution; \textbf{ZK voting} (Semaphore, MACI) proves
 eligibility, not identity.
@@ -303,22 +304,22 @@ eligibility, not identity.
 
 % ------------------------------------------------------------
 \begin{frame}{\harmicon{detectability.pdf}4. Detecting}
-\textbf{Definition.} Deducing the involvement of an individual through
+\textcolor{linddunpurple}{\textbf{Definition.}} Deducing the involvement of an individual through
 observation --- even without seeing content.
 
 \smallskip
-\textbf{Real-world.} \textbf{Strava heatmap (2018)}: aggregated
+\textcolor{linddunpurple}{\textbf{Real-world.}} \textbf{Strava heatmap (2018)}: aggregated
 ``anonymous'' fitness data exposed perimeters and patrol routes of
 secret US military bases in Syria, Niger, Afghanistan. \emph{Metadata
 alone was the breach.}
 
 \smallskip
-\textbf{Crypto.} \emph{That} a transaction occurred is sensitive:
+\textcolor{linddunpurple}{\textbf{Crypto.}} \emph{That} a transaction occurred is sensitive:
 the mempool reveals intent before confirmation; dust attacks probe
 whether an address is active.
 
 \smallskip
-\textbf{Mitigations.} \textbf{Mixnets} (Nym), \textbf{onion routing}
+\textcolor{linddunpurple}{\textbf{Mitigations.}} \textbf{Mixnets} (Nym), \textbf{onion routing}
 (Tor) anonymize the network layer; \textbf{private order flow}
 (Flashbots Protect), \textbf{encrypted mempools} (Shutter), and
 \textbf{TEE building} (BuilderNet) hide pre-confirmation intent.
@@ -326,22 +327,22 @@ whether an address is active.
 
 % ------------------------------------------------------------
 \begin{frame}{\harmicon{discovery.pdf}5. Data Disclosure}
-\textbf{Definition.} Excessively collecting, storing, processing, or
+\textcolor{linddunpurple}{\textbf{Definition.}} Excessively collecting, storing, processing, or
 sharing personal data.
 
 \smallskip
-\textbf{Real-world.} \textbf{Cambridge Analytica (2018)}: a single
+\textcolor{linddunpurple}{\textbf{Real-world.}} \textbf{Cambridge Analytica (2018)}: a single
 ``personality quiz'' app harvested $\sim$87M Facebook profiles ---
 friends-of-respondents included --- and repurposed them for political
 microtargeting. \emph{Scope dwarfed any plausible purpose.}
 
 \smallskip
-\textbf{Crypto.} Public blockchains disclose \emph{everything} by
+\textcolor{linddunpurple}{\textbf{Crypto.}} Public blockchains disclose \emph{everything} by
 design: every amount, counterparty, contract state, forever, to
 everyone --- the opposite of data minimization.
 
 \smallskip
-\textbf{Mitigations.} \textbf{Confidential Transactions} (Pedersen
+\textcolor{linddunpurple}{\textbf{Mitigations.}} \textbf{Confidential Transactions} (Pedersen
 commitments, Bulletproofs+) hide amounts; \textbf{Zcash}/\textbf{Aztec}
 hide everything but validity; \textbf{FHE} (Fhenix, Inco) computes on
 ciphertext.
@@ -349,22 +350,22 @@ ciphertext.
 
 % ------------------------------------------------------------
 \begin{frame}{\harmicon{unawareness.pdf}6. Unawareness \& Unintervenability}
-\textbf{Definition.} Failing to inform or empower the data subject
+\textcolor{linddunpurple}{\textbf{Definition.}} Failing to inform or empower the data subject
 about how their data is collected and used.
 
 \smallskip
-\textbf{Real-world.} \textbf{TikTok, €345M Irish DPC fine (2023)}:
+\textcolor{linddunpurple}{\textbf{Real-world.}} \textbf{TikTok, €345M Irish DPC fine (2023)}:
 13--17-year-olds' accounts were \emph{public by default}; the signup
 flow steered teens past the privacy toggle. They did not understand
 strangers worldwide could see their videos and followers.
 
 \smallskip
-\textbf{Crypto.} Most users do not realize their entire on-chain
+\textcolor{linddunpurple}{\textbf{Crypto.}} Most users do not realize their entire on-chain
 history is public, queryable, permanent. No ``delete'' button ---
 direct conflict with GDPR Art.~17.
 
 \smallskip
-\textbf{Mitigations.} Wallet UX with \textbf{privacy scoring};
+\textcolor{linddunpurple}{\textbf{Mitigations.}} Wallet UX with \textbf{privacy scoring};
 \textbf{selective disclosure} via ZK (user picks who sees what);
 \textbf{off-chain data with on-chain commitments} so ``forgetting''
 deletes the off-chain record.
@@ -372,17 +373,17 @@ deletes the off-chain record.
 
 % ------------------------------------------------------------
 \begin{frame}{\harmicon{non-comliance.pdf}7. Non-compliance}
-\textbf{Definition.} Deviating from privacy law, standards, and best
+\textcolor{linddunpurple}{\textbf{Definition.}} Deviating from privacy law, standards, and best
 practice.
 
 \smallskip
-\textbf{Real-world.} \textbf{Meta, €1.2B Irish DPC fine (2023)} ---
+\textcolor{linddunpurple}{\textbf{Real-world.}} \textbf{Meta, €1.2B Irish DPC fine (2023)} ---
 the largest GDPR fine to date, for transferring EU user data to the US
 after \emph{Schrems II} struck down the legal basis. \emph{``Standard
 contractual clauses'' did not save them.}
 
 \smallskip
-\textbf{Crypto.} Some compliance regimes \emph{create} privacy harms:
+\textcolor{linddunpurple}{\textbf{Crypto.}} Some compliance regimes \emph{create} privacy harms:
 \textbf{FATF Travel Rule} forces VASPs to share counterparty personal
 data; \textbf{OFAC screening} logs an
 identity~$\leftrightarrow$~address~$\leftrightarrow$~timestamp triple

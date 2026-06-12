@@ -454,31 +454,33 @@ alone was the breach.}
 
 % ------------------------------------------------------------
 \begin{frame}{Concrete tradeoffs --- privacy is not free}
-\begin{itemize}
-  \item \textbf{Zcash shielded vs.\ transparent.} Shielded share sat in
-        single digits for years (slow sync, large proving keys, weak
-        hardware-wallet support); shielded supply climbed to $\sim$30\%
-        by late 2025 and shielded transaction share to 40\%+ in early 2026,
-        after Zashi (ECC, 2024) and unified addresses (NU5, May 2022)
-        closed the UX gap. \emph{UX is the dominant privacy lever.}
 
-  \medskip
-  \item \textbf{Monero ring signatures.} A typical 2-output transaction is
-        $\sim$1.5--2\,KB under the Bulletproofs+ regime vs.\ Bitcoin's $\sim$150--250
-        bytes. FCMP++, currently in beta stressnet, will (when activated)
-        replace ring signatures with full-chain membership proofs.
-        \emph{Privacy paid for in bandwidth and storage.}
+TODO: cost  -- privacy
+% \begin{itemize}
+%   \item \textbf{Zcash shielded vs.\ transparent.} Shielded share sat in
+%         single digits for years (slow sync, large proving keys, weak
+%         hardware-wallet support); shielded supply climbed to $\sim$30\%
+%         by late 2025 and shielded transaction share to 40\%+ in early 2026,
+%         after Zashi (ECC, 2024) and unified addresses (NU5, May 2022)
+%         closed the UX gap. \emph{UX is the dominant privacy lever.}
 
-  \medskip
-  \item \textbf{Tornado Cash anonymity set.} Stronger privacy requires
-        waiting longer between deposit and withdrawal. \emph{Privacy paid
-        for in latency.}
+%   \medskip
+%   \item \textbf{Monero ring signatures.} A typical 2-output transaction is
+%         $\sim$1.5--2\,KB under the Bulletproofs+ regime vs.\ Bitcoin's $\sim$150--250
+%         bytes. FCMP++, currently in beta stressnet, will (when activated)
+%         replace ring signatures with full-chain membership proofs.
+%         \emph{Privacy paid for in bandwidth and storage.}
 
-  \medskip
-  \item \textbf{ZK rollup proving.} Proof generation can take seconds to
-        minutes on dedicated hardware. \emph{Privacy paid for in compute,
-        and in centralization of provers.}
-\end{itemize}
+%   \medskip
+%   \item \textbf{Tornado Cash anonymity set.} Stronger privacy requires
+%         waiting longer between deposit and withdrawal. \emph{Privacy paid
+%         for in latency.}
+
+%   \medskip
+%   \item \textbf{ZK rollup proving.} Proof generation can take seconds to
+%         minutes on dedicated hardware. \emph{Privacy paid for in compute,
+%         and in centralization of provers.}
+% \end{itemize}
 
 \vfill
 \textit{LINDDUN doesn't tell you which tradeoff to make --- it tells you

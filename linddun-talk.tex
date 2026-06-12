@@ -75,19 +75,6 @@ violated and \emph{how}.}
 \end{frame}
 
 % ------------------------------------------------------------
-\begin{frame}{Why this talk?}
-\begin{itemize}
-  \item ``Privacy is necessary for an open society in the electronic age.''
-        --- Eric Hughes, \emph{A Cypherpunk's Manifesto}, 1993
-  \item 33 years later, we still debate surveillance without
-        a shared vocabulary for the privacy properties we want
-  \item \textbf{LINDDUN} is a precise taxonomy of privacy harms we face ---
-        built in academia, cited by regulators, but rarely used
-        in our circles
-\end{itemize}
-\end{frame}
-
-% ------------------------------------------------------------
 \begin{frame}{Privacy is not Security}
 \begin{itemize}
   \item \textbf{Security}: who can \emph{access or alter} the data?
@@ -110,6 +97,20 @@ violated and \emph{how}.}
 \textit{Cypherpunks already think hard about security; LINDDUN is the
 matching vocabulary for privacy}
 \end{frame}
+
+% ------------------------------------------------------------
+\begin{frame}{Why this talk?}
+\begin{itemize}
+  \item ``Privacy is necessary for an open society in the electronic age.''
+        --- Eric Hughes, \emph{A Cypherpunk's Manifesto}, 1993
+  \item 33 years later, we still debate surveillance without
+        a shared vocabulary for the privacy properties we want
+  \item \textbf{LINDDUN} is a precise taxonomy of privacy harms we face ---
+        built in academia, cited by regulators, but rarely used
+        in our circles
+\end{itemize}
+\end{frame}
+
 
 % ------------------------------------------------------------
 \begin{frame}{What is LINDDUN?}
@@ -140,8 +141,9 @@ matching vocabulary for privacy}
     \hspace*{0.6cm}\includegraphics[height=1.1cm]{img/collection.pdf}\\[0.2em]
     \textcolor{linddundark}{\textbf{Collection}}
     \begin{itemize}
-      \item Unawareness
-      \item Non-compliance
+    %   \item Unawareness
+    %   \item Non-compliance
+      \item Detecting
     \end{itemize}
     \emph{\small ``Did the user know? Did they consent?''}
   \end{column}
@@ -151,16 +153,16 @@ matching vocabulary for privacy}
     \begin{itemize}
       \item Linking
       \item Identifying
-      \item Detecting
     \end{itemize}
     \emph{\small ``What can we infer?''}
   \end{column}
   \begin{column}{0.31\textwidth}
     \hspace*{0.6cm}\includegraphics[height=1.1cm]{img/sharing.pdf}\\[0.2em]
     \textcolor{linddundark}{\textbf{Sharing / Output}}
+    \\
     \begin{itemize}
       \item Data Disclosure
-      \item Non-repudiation
+      % \item Non-repudiation
     \end{itemize}
     \emph{\small ``Who else sees it?''}
   \end{column}
@@ -248,12 +250,10 @@ no PII --- just linked records.}
 
 \smallskip
 \textcolor{linddunpurple}{\textbf{Crypto.}} Chain-analysis clustering: co-spending heuristics,
-address reuse, linking on-chain activity to off-chain identifiers (ENS,
-exchange deposits, IP).
+address reuse
 
 \smallskip
-\textcolor{linddunpurple}{\textbf{Mitigations.}} \textbf{CoinJoin} (Wasabi, JoinMarket) breaks
-co-spending; \textbf{stealth addresses} (BIP352, ERC-5564) put each
+\textcolor{linddunpurple}{\textbf{Mitigation.}} \textbf{stealth addresses} (ERC-5564) put each
 payment on a fresh address.
 \end{frame}
 
@@ -270,13 +270,11 @@ not anonymity.}
 
 \smallskip
 \textcolor{linddunpurple}{\textbf{Crypto.}} One KYC'd exchange deposit ties a real identity to an
-address $\Rightarrow$ the entire on-chain history is retroactively
-deanonymized. ENS names and NFT PFPs are self-inflicted.
+address
 
 \smallskip
 \textcolor{linddunpurple}{\textbf{Mitigations.}} \textbf{zk-SNARKs} (Zcash, Aztec) hide sender,
-recipient, amount; \textbf{ring signatures} (Monero) hide in an
-anonymity set; \textbf{anon. creds} prove eligibility, not identity.
+recipient, amount
 \end{frame}
 
 % ------------------------------------------------------------
@@ -292,14 +290,10 @@ thought were ephemeral became durable courtroom evidence.}
 
 \smallskip
 \textcolor{linddunpurple}{\textbf{Crypto.}} Every signed transaction is permanent, public evidence
---- a donation, a DAO vote, an NFT mint --- attributable years later
-in a jurisdiction where the topic becomes illegal.
 
 \smallskip
-\textcolor{linddunpurple}{\textbf{Mitigations.}} \textbf{Ring signatures} are deniable (``one of
-$n$ keys signed it''); \textbf{shielded transactions} (Zcash) leave
-no public attribution; \textbf{ZK voting} (Semaphore, MACI) proves
-eligibility, not identity.
+\textcolor{linddunpurple}{\textbf{Mitigation.}} \textbf{shielded transactions} (Zcash) leave
+no public attribution
 \end{frame}
 
 % ------------------------------------------------------------
@@ -314,153 +308,149 @@ secret US military bases in Syria, Niger, Afghanistan. \emph{Metadata
 alone was the breach.}
 
 \smallskip
-\textcolor{linddunpurple}{\textbf{Crypto.}} \emph{That} a transaction occurred is sensitive:
-the mempool reveals intent before confirmation; dust attacks probe
-whether an address is active.
+\textcolor{linddunpurple}{\textbf{Crypto.}} \emph{The fact that} a transaction occurred is sensitive
 
 \smallskip
 \textcolor{linddunpurple}{\textbf{Mitigations.}} \textbf{Mixnets} (Nym), \textbf{onion routing}
-(Tor) anonymize the network layer; \textbf{private order flow}
-(Flashbots Protect), \textbf{encrypted mempools} (Shutter), and
-\textbf{TEE building} (BuilderNet) hide pre-confirmation intent.
+(Tor) anonymize the network layer
 \end{frame}
 
-% ------------------------------------------------------------
-\begin{frame}{\harmicon{discovery.pdf}5. Data Disclosure}
-\textcolor{linddunpurple}{\textbf{Definition.}} Excessively collecting, storing, processing, or
-sharing personal data.
+% % ------------------------------------------------------------
+% \begin{frame}{\harmicon{discovery.pdf}5. Data Disclosure}
+% \textcolor{linddunpurple}{\textbf{Definition.}} Excessively collecting, storing, processing, or
+% sharing personal data.
 
-\smallskip
-\textcolor{linddunpurple}{\textbf{Real-world.}} \textbf{Cambridge Analytica (2018)}: a single
-``personality quiz'' app harvested $\sim$87M Facebook profiles ---
-friends-of-respondents included --- and repurposed them for political
-microtargeting. \emph{Scope dwarfed any plausible purpose.}
+% \smallskip
+% \textcolor{linddunpurple}{\textbf{Real-world.}} \textbf{Cambridge Analytica (2018)}: a single
+% ``personality quiz'' app harvested $\sim$87M Facebook profiles ---
+% friends-of-respondents included --- and repurposed them for political
+% microtargeting. \emph{Scope dwarfed any plausible purpose.}
 
-\smallskip
-\textcolor{linddunpurple}{\textbf{Crypto.}} Public blockchains disclose \emph{everything} by
-design: every amount, counterparty, contract state, forever, to
-everyone --- the opposite of data minimization.
+% \smallskip
+% \textcolor{linddunpurple}{\textbf{Crypto.}} Public blockchains disclose \emph{everything} by
+% design: every amount, counterparty, contract state, forever, to
+% everyone --- the opposite of data minimization.
 
-\smallskip
-\textcolor{linddunpurple}{\textbf{Mitigations.}} \textbf{Confidential Transactions} (Pedersen
-commitments, Bulletproofs+) hide amounts; \textbf{Zcash}/\textbf{Aztec}
-hide everything but validity; \textbf{FHE} (Fhenix, Inco) computes on
-ciphertext.
-\end{frame}
+% \smallskip
+% \textcolor{linddunpurple}{\textbf{Mitigations.}} \textbf{Confidential Transactions} (Pedersen
+% commitments, Bulletproofs+) hide amounts; \textbf{Zcash}/\textbf{Aztec}
+% hide everything but validity; \textbf{FHE} (Fhenix, Inco) computes on
+% ciphertext.
+% \end{frame}
 
-% ------------------------------------------------------------
-\begin{frame}{\harmicon{unawareness.pdf}6. Unawareness \& Unintervenability}
-\textcolor{linddunpurple}{\textbf{Definition.}} Failing to inform or empower the data subject
-about how their data is collected and used.
+% % ------------------------------------------------------------
+% \begin{frame}{\harmicon{unawareness.pdf}6. Unawareness \& Unintervenability}
+% \textcolor{linddunpurple}{\textbf{Definition.}} Failing to inform or empower the data subject
+% about how their data is collected and used.
 
-\smallskip
-\textcolor{linddunpurple}{\textbf{Real-world.}} \textbf{TikTok, €345M Irish DPC fine (2023)}:
-13--17-year-olds' accounts were \emph{public by default}; the signup
-flow steered teens past the privacy toggle. They did not understand
-strangers worldwide could see their videos and followers.
+% \smallskip
+% \textcolor{linddunpurple}{\textbf{Real-world.}} \textbf{TikTok, €345M Irish DPC fine (2023)}:
+% 13--17-year-olds' accounts were \emph{public by default}; the signup
+% flow steered teens past the privacy toggle. They did not understand
+% strangers worldwide could see their videos and followers.
 
-\smallskip
-\textcolor{linddunpurple}{\textbf{Crypto.}} Most users do not realize their entire on-chain
-history is public, queryable, permanent. No ``delete'' button ---
-direct conflict with GDPR Art.~17.
+% \smallskip
+% \textcolor{linddunpurple}{\textbf{Crypto.}} Most users do not realize their entire on-chain
+% history is public, queryable, permanent. No ``delete'' button ---
+% direct conflict with GDPR Art.~17.
 
-\smallskip
-\textcolor{linddunpurple}{\textbf{Mitigations.}} Wallet UX with \textbf{privacy scoring};
-\textbf{selective disclosure} via ZK (user picks who sees what);
-\textbf{off-chain data with on-chain commitments} so ``forgetting''
-deletes the off-chain record.
-\end{frame}
+% \smallskip
+% \textcolor{linddunpurple}{\textbf{Mitigations.}} Wallet UX with \textbf{privacy scoring};
+% \textbf{selective disclosure} via ZK (user picks who sees what);
+% \textbf{off-chain data with on-chain commitments} so ``forgetting''
+% deletes the off-chain record.
+% \end{frame}
 
-% ------------------------------------------------------------
-\begin{frame}{\harmicon{non-comliance.pdf}7. Non-compliance}
-\textcolor{linddunpurple}{\textbf{Definition.}} Deviating from privacy law, standards, and best
-practice.
+% % ------------------------------------------------------------
+% \begin{frame}{\harmicon{non-comliance.pdf}7. Non-compliance}
+% \textcolor{linddunpurple}{\textbf{Definition.}} Deviating from privacy law, standards, and best
+% practice.
 
-\smallskip
-\textcolor{linddunpurple}{\textbf{Real-world.}} \textbf{Meta, €1.2B Irish DPC fine (2023)} ---
-the largest GDPR fine to date, for transferring EU user data to the US
-after \emph{Schrems II} struck down the legal basis. \emph{``Standard
-contractual clauses'' did not save them.}
+% \smallskip
+% \textcolor{linddunpurple}{\textbf{Real-world.}} \textbf{Meta, €1.2B Irish DPC fine (2023)} ---
+% the largest GDPR fine to date, for transferring EU user data to the US
+% after \emph{Schrems II} struck down the legal basis. \emph{``Standard
+% contractual clauses'' did not save them.}
 
-\smallskip
-\textcolor{linddunpurple}{\textbf{Crypto.}} Some compliance regimes \emph{create} privacy harms:
-\textbf{FATF Travel Rule} forces VASPs to share counterparty personal
-data; \textbf{OFAC screening} logs an
-identity~$\leftrightarrow$~address~$\leftrightarrow$~timestamp triple
-at every regulated touchpoint.
+% \smallskip
+% \textcolor{linddunpurple}{\textbf{Crypto.}} Some compliance regimes \emph{create} privacy harms:
+% \textbf{FATF Travel Rule} forces VASPs to share counterparty personal
+% data; \textbf{OFAC screening} logs an
+% identity~$\leftrightarrow$~address~$\leftrightarrow$~timestamp triple
+% at every regulated touchpoint.
 
-\smallskip
-\textit{DPAs push minimization; FinCrime regulators push maximization
---- ``compliance'' alone does not tell you which.}
-\end{frame}
+% \smallskip
+% \textit{DPAs push minimization; FinCrime regulators push maximization
+% --- ``compliance'' alone does not tell you which.}
+% \end{frame}
 
-% ------------------------------------------------------------
-\begin{frame}{LINDDUN in practice: workshop cards}
-\centering
-\includegraphics[width=0.92\textwidth]{img/linddun-cards.png}
+% % ------------------------------------------------------------
+% \begin{frame}{LINDDUN in practice: workshop cards}
+% \centering
+% \includegraphics[width=0.92\textwidth]{img/linddun-cards.png}
 
-\vspace{0.4em}
-\small\textit{KU Leuven publishes a deck of card-shaped threat prompts ---
-each card names a hotspot, asks diagnostic questions, and lists example violations}
-\end{frame}
+% \vspace{0.4em}
+% \small\textit{KU Leuven publishes a deck of card-shaped threat prompts ---
+% each card names a hotspot, asks diagnostic questions, and lists example violations}
+% \end{frame}
 
-% ------------------------------------------------------------
-\begin{frame}{Tornado Cash as a DFD}
-\centering
-\begin{tikzpicture}[
-  font=\small,
-  entity/.style={draw, rectangle, minimum width=1.5cm, minimum height=0.85cm},
-  process/.style={draw, circle, minimum size=1.3cm, align=center, font=\footnotesize},
-  store/.style={draw, cylinder, shape border rotate=90, aspect=0.25,
-                minimum width=1.5cm, minimum height=1.0cm},
-  flow/.style={-{Stealth[length=2.5mm]}, thick}
-]
-  \node[entity] (A) {Addr $A$};
-  \node[process, right=0.9cm of A] (dep) {Deposit};
-  \node[store, right=0.9cm of dep] (pool) {Pool};
-  \node[process, right=0.9cm of pool] (wd) {Withdraw \\ (ZK)};
-  \node[entity, right=0.9cm of wd] (relayer) {Relayer};
-  \node[entity, right=0.9cm of relayer] (B) {Addr $B$};
+% % ------------------------------------------------------------
+% \begin{frame}{Tornado Cash as a DFD}
+% \centering
+% \begin{tikzpicture}[
+%   font=\small,
+%   entity/.style={draw, rectangle, minimum width=1.5cm, minimum height=0.85cm},
+%   process/.style={draw, circle, minimum size=1.3cm, align=center, font=\footnotesize},
+%   store/.style={draw, cylinder, shape border rotate=90, aspect=0.25,
+%                 minimum width=1.5cm, minimum height=1.0cm},
+%   flow/.style={-{Stealth[length=2.5mm]}, thick}
+% ]
+%   \node[entity] (A) {Addr $A$};
+%   \node[process, right=0.9cm of A] (dep) {Deposit};
+%   \node[store, right=0.9cm of dep] (pool) {Pool};
+%   \node[process, right=0.9cm of pool] (wd) {Withdraw \\ (ZK)};
+%   \node[entity, right=0.9cm of wd] (relayer) {Relayer};
+%   \node[entity, right=0.9cm of relayer] (B) {Addr $B$};
 
-  \draw[flow] (A) -- (dep);
-  \draw[flow] (dep) -- (pool);
-  \draw[flow] (pool) -- (wd);
-  \draw[flow] (wd) -- (relayer);
-  \draw[flow] (relayer) -- (B);
+%   \draw[flow] (A) -- (dep);
+%   \draw[flow] (dep) -- (pool);
+%   \draw[flow] (pool) -- (wd);
+%   \draw[flow] (wd) -- (relayer);
+%   \draw[flow] (relayer) -- (B);
 
-  \begin{scope}[on background layer]
-    \node[draw=blue!55, dashed, thick, rounded corners=6pt,
-          fit=(dep)(pool)(wd), inner sep=8pt, fill=blue!5,
-          label={[font=\footnotesize, blue!60!black]above:Smart-contract trust boundary}] {};
-  \end{scope}
-\end{tikzpicture}
+%   \begin{scope}[on background layer]
+%     \node[draw=blue!55, dashed, thick, rounded corners=6pt,
+%           fit=(dep)(pool)(wd), inner sep=8pt, fill=blue!5,
+%           label={[font=\footnotesize, blue!60!black]above:Smart-contract trust boundary}] {};
+%   \end{scope}
+% \end{tikzpicture}
 
-\vspace{0.6em}
-{\footnotesize
-{\arrayrulecolor{lightgray}
-\begin{tabular}{|p{0.18\textwidth}|p{0.36\textwidth}|p{0.36\textwidth}|}
-  \hline
-  & \textbf{Mitigated} & \textbf{Residual / new} \\ \hline
-  \textbf{Crossing in}
-    & ---
-    & \textcolor{linddundark}{\textbf{Detecting}} via mempool;
-      \textcolor{linddundark}{\textbf{Identifying}} via $A$ \\ \hline
-  \textbf{Inside}
-    & \textcolor{linddundark}{\textbf{Linking}} broken via ZK proof;
-      anonymity set grows while waiting
-    & \textcolor{linddundark}{\textbf{Detecting}} via timing if you
-      withdraw too soon \\ \hline
-  \textbf{Crossing out}
-    & \textcolor{linddundark}{\textbf{Identifying}} of $B$
-      --- relayer pays gas
-    & \textcolor{linddundark}{\textbf{Non-compliance}}: OFAC sanctioned Aug 2022,
-      delisted Mar 2025 (Semenov still SDN); relayer trusted for metadata privacy \\ \hline
-\end{tabular}}}
+% \vspace{0.6em}
+% {\footnotesize
+% {\arrayrulecolor{lightgray}
+% \begin{tabular}{|p{0.18\textwidth}|p{0.36\textwidth}|p{0.36\textwidth}|}
+%   \hline
+%   & \textbf{Mitigated} & \textbf{Residual / new} \\ \hline
+%   \textbf{Crossing in}
+%     & ---
+%     & \textcolor{linddundark}{\textbf{Detecting}} via mempool;
+%       \textcolor{linddundark}{\textbf{Identifying}} via $A$ \\ \hline
+%   \textbf{Inside}
+%     & \textcolor{linddundark}{\textbf{Linking}} broken via ZK proof;
+%       anonymity set grows while waiting
+%     & \textcolor{linddundark}{\textbf{Detecting}} via timing if you
+%       withdraw too soon \\ \hline
+%   \textbf{Crossing out}
+%     & \textcolor{linddundark}{\textbf{Identifying}} of $B$
+%       --- relayer pays gas
+%     & \textcolor{linddundark}{\textbf{Non-compliance}}: OFAC sanctioned Aug 2022,
+%       delisted Mar 2025 (Semenov still SDN); relayer trusted for metadata privacy \\ \hline
+% \end{tabular}}}
 
-\vspace{0.3em}
-\textit{\footnotesize Privacy is a property of each \emph{flow}, not ``the protocol'' ---
-LINDDUN forces you to reason crossing by crossing.}
-\end{frame}
+% \vspace{0.3em}
+% \textit{\footnotesize Privacy is a property of each \emph{flow}, not ``the protocol'' ---
+% LINDDUN forces you to reason crossing by crossing.}
+% \end{frame}
 
 % ------------------------------------------------------------
 \begin{frame}{Concrete tradeoffs --- privacy is not free}

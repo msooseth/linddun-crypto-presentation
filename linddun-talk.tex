@@ -455,7 +455,34 @@ alone was the breach.}
 % ------------------------------------------------------------
 \begin{frame}{Concrete tradeoffs --- privacy is not free}
 
-TODO: cost  -- privacy
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.92]
+  % axes
+  \draw[->] (0,0) -- (11.4,0) node[below left]{\small Privacy};
+  \draw[->] (0,0) -- (0,4.8)
+        node[above,align=left]{\small Cost};
+
+  % the x^2 cost curve: cheap to get SOME privacy, then steeply more expensive
+  \draw[very thick,linddundark]
+        plot[domain=0:2.05,samples=60] (\x*2.8,{\x*\x});
+
+  % Point A --- low cost / low privacy  (t=0.8 on the curve)
+  \fill[linddunpurple] (2.24,0.64) circle (3pt);
+  \node[right=5pt,align=left] at (2.24,0.64)
+        {\footnotesize\textbf{Use cash}\\[-1pt]
+         \scriptsize hides purchase from bank};
+
+  % Point B --- high cost / high privacy  (t=1.9 on the curve)
+  \fill[linddunpurple] (5.32,3.61) circle (3pt);
+  \node[right=5pt,align=left] at (5.32,3.61)
+      {\footnotesize\textbf{Only burner devices \& accounts}\\[-1pt]
+         \scriptsize no cards, regularly recreated accounts};
+\end{tikzpicture}
+
+\flushleft
+% {\footnotesize Same lever (payment metadata), two points on one curve: the first
+% bit of privacy is cheap; each increment costs more.}
+
 % \begin{itemize}
 %   \item \textbf{Zcash shielded vs.\ transparent.} Shielded share sat in
 %         single digits for years (slow sync, large proving keys, weak

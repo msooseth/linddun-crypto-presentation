@@ -492,12 +492,9 @@ alone was the breach.}
 
   \node[tag, wide, mit] (o1) at (hout.south west)
     {\harmicon{identify.pdf}\textbf{Identifying} of $B$ --- relayer pays gas};
-  \node[tag, wide, res] (o2) at ([yshift=-2pt]o1.south west)
-    {\harmicon{non-comliance.pdf}\textbf{Non-compliance}: OFAC sanctioned
-     Aug 2022, delisted Mar 2025};
 
   % scorecard across all seven harms
-  \node[score, mit] (s1) at ([yshift=-0.45cm]A.west |- o2.south)
+  \node[score, mit] (s1) at ([yshift=-0.45cm]A.west |- i1.south)
     {\harmicon{link.pdf}Linking};
   \node[score, mit, right=3pt of s1] (s2)
     {\harmicon{identify.pdf}Identifying};
@@ -509,7 +506,7 @@ alone was the breach.}
     {\harmicon{discovery.pdf}Disclosure};
   \node[score, none, right=3pt of s5] (s6)
     {\harmicon{unawareness.pdf}Unawareness};
-  \node[score, res, right=3pt of s6] (s7)
+  \node[score, none, right=3pt of s6] (s7)
     {\harmicon{non-comliance.pdf}Non-compliance};
 \end{tikzpicture}
 

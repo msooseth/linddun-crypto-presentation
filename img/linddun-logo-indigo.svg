@@ -34,14 +34,14 @@
      id="defs1">
     <style
        id="style1">
-      .ink { fill: #ffffff; }
-      .stroke { stroke: #ffffff; stroke-width: 5; fill: none;
+      .ink { fill: #1f1a8f; }
+      .stroke { stroke: #1f1a8f; stroke-width: 5; fill: none;
                 stroke-linecap: round; stroke-linejoin: round; }
     </style>
   </defs>
   <!-- Wordmark, font-size 220, kerned by Helvetica Bold widths -->
   <g
-     fill="#ffffff"
+     fill="#1f1a8f"
      font-size="220px"
      font-weight="900"
      text-anchor="middle"

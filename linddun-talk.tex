@@ -58,15 +58,18 @@
 \institute{}
 \date{\today}
 
-\tikzset{linddunbadge/.style={fill=linddunpurple!60, rounded corners=3pt,
-  inner xsep=5pt, inner ysep=4pt}}
+% Badge shaded like the Ethereum diamonds in the title artwork
+\definecolor{diamondrose}{HTML}{F0C8FA}
+\definecolor{diamondmint}{HTML}{AEEFE8}
+\tikzset{linddunbadge/.style={left color=diamondrose, right color=diamondmint,
+  draw=linddunpurple!45, rounded corners=3pt, inner xsep=5pt, inner ysep=4pt}}
 
 % Logo badge in the top-right of every non-title frame
 \addtobeamertemplate{frametitle}{}{%
   \begin{tikzpicture}[remember picture, overlay]
     \node[linddunbadge, anchor=east, xshift=-1.15cm, yshift=-1.05cm]
       at (current page.north east)
-      {\includegraphics[height=0.45cm]{img/linddun-logo-white.pdf}};
+      {\includegraphics[height=0.45cm]{img/linddun-logo-indigo.pdf}};
   \end{tikzpicture}%
 }
 
@@ -83,7 +86,7 @@
 \begin{tikzpicture}[remember picture, overlay]
   \node[linddunbadge, anchor=south east, xshift=-0.9cm, yshift=0.75cm]
     at (current page.south east)
-    {\includegraphics[height=0.7cm]{img/linddun-logo-white.pdf}};
+    {\includegraphics[height=0.7cm]{img/linddun-logo-indigo.pdf}};
 \end{tikzpicture}
 \end{frame}
 

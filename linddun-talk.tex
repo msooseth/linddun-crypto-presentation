@@ -8,7 +8,7 @@
 \usepackage{array}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
 
 \usetheme{metropolis}
 
@@ -433,11 +433,21 @@ alone was the breach.}
 \centering
 \begin{tikzpicture}[
   font=\small,
-  entity/.style={draw, rectangle, minimum width=1.5cm, minimum height=0.85cm},
-  process/.style={draw, circle, minimum size=1.3cm, align=center, font=\footnotesize},
+  entity/.style={draw, rectangle, minimum width=1.5cm, minimum height=0.8cm},
+  process/.style={draw, circle, minimum size=1.25cm, align=center, font=\footnotesize},
   store/.style={draw, cylinder, shape border rotate=90, aspect=0.25,
-                minimum width=1.5cm, minimum height=1.0cm},
-  flow/.style={-{Stealth[length=2.5mm]}, thick}
+                minimum width=1.5cm, minimum height=0.95cm},
+  flow/.style={-{Stealth[length=2.5mm]}, thick},
+  tag/.style={rounded corners=3pt, inner sep=3pt, align=left, font=\scriptsize,
+              anchor=north west, text width=3.75cm},
+  wide/.style={text width=4.7cm},
+  mit/.style={fill=linddundark!14, draw=linddundark!70},
+  res/.style={fill=devconorange!16, draw=devconorange!80},
+  none/.style={fill=devconink!6, draw=devconink!25, text=devconink!60},
+  conn/.style={devconink!50, densely dotted, thick},
+  head/.style={font=\scriptsize\bfseries, anchor=north west, inner sep=2pt},
+  score/.style={rounded corners=6pt, inner xsep=4pt, inner ysep=2pt, font=\tiny,
+                anchor=west}
 ]
   \node[entity] (A) {Addr $A$};
   \node[process, right=0.9cm of A] (dep) {Deposit};
@@ -454,35 +464,67 @@ alone was the breach.}
 
   \begin{scope}[on background layer]
     \node[draw=blue!55, dashed, thick, rounded corners=6pt,
-          fit=(dep)(pool)(wd), inner sep=8pt, fill=blue!5,
-          label={[font=\footnotesize, blue!60!black]above:Smart-contract trust boundary}] {};
+          fit=(dep)(pool)(wd), inner sep=7pt, fill=blue!5,
+          label={[font=\footnotesize, blue!60!black]above:Smart-contract trust boundary}] (tb) {};
   \end{scope}
+
+  \node[font=\tiny, anchor=south east, inner sep=0pt] at (B.east |- tb.north)
+    {\textcolor{linddundark}{$\blacksquare$} mitigated\quad
+     \textcolor{devconorange}{$\blacksquare$} residual / new\quad
+     \textcolor{devconink!30}{$\blacksquare$} not examined};
+
+  % harms hang off the three places where data crosses the trust boundary
+  \coordinate (xin)  at ($(A.east)!0.5!(dep.west)$);
+  \coordinate (xout) at ($(wd.east)!0.5!(relayer.west)$);
+  \coordinate (top)  at ([yshift=-0.35cm]tb.south);
+  \foreach \c in {xin, xout} \fill[devconink!50] (\c) circle (1.5pt);
+  \draw[conn] (xin) -- (xin |- top);
+  \draw[conn] (tb.south) -- (tb.south |- top);
+  \draw[conn] (xout) -- (xout |- top);
+
+  \node[head] (hin)  at (A.west |- top) {Crossing in};
+  \node[head] (hmid) at ([xshift=4.25cm]A.west |- top) {Inside};
+  \node[head] (hout) at ([xshift=8.5cm]A.west |- top) {Crossing out};
+
+  \node[tag, res] (i1) at ([yshift=-0pt]hin.south west)
+    {\harmicon{detectability.pdf}\textbf{Detecting} via mempool};
+  \node[tag, res] at ([yshift=-2pt]i1.south west)
+    {\harmicon{identify.pdf}\textbf{Identifying} via $A$};
+
+  \node[tag, mit] (m1) at ([yshift=-0pt]hmid.south west)
+    {\harmicon{link.pdf}\textbf{Linking} broken via ZK proof;
+     anonymity set grows while waiting};
+  \node[tag, res] (m2) at ([yshift=-2pt]m1.south west)
+    {\harmicon{detectability.pdf}\textbf{Detecting} via timing if you
+     withdraw too soon};
+
+  \node[tag, wide, mit] (o1) at ([yshift=-0pt]hout.south west)
+    {\harmicon{identify.pdf}\textbf{Identifying} of $B$ --- relayer pays gas};
+  \node[tag, wide, res] (o2) at ([yshift=-2pt]o1.south west)
+    {\harmicon{non-comliance.pdf}\textbf{Non-compliance}: OFAC sanctioned
+     Aug 2022, delisted Mar 2025 (Semenov still SDN); relayer trusted for
+     metadata privacy};
+
+  % scorecard across all seven harms
+  \node[score, mit] (s1) at ([yshift=-0.45cm]A.west |- o2.south)
+    {\harmicon{link.pdf}Linking};
+  \node[score, left color=linddundark!25, right color=devconorange!35,
+        draw=devconink!40, right=3pt of s1] (s2)
+    {\harmicon{identify.pdf}Identifying};
+  \node[score, none, right=3pt of s2] (s3)
+    {\harmicon{non-repudiatio.pdf}Non-repudiation};
+  \node[score, res, right=3pt of s3] (s4)
+    {\harmicon{detectability.pdf}Detecting};
+  \node[score, none, right=3pt of s4] (s5)
+    {\harmicon{discovery.pdf}Data Disclosure};
+  \node[score, none, right=3pt of s5] (s6)
+    {\harmicon{unawareness.pdf}Unawareness};
+  \node[score, res, right=3pt of s6] (s7)
+    {\harmicon{non-comliance.pdf}Non-compliance};
 \end{tikzpicture}
 
-\vspace{0.6em}
-{\footnotesize
-{\arrayrulecolor{lightgray}
-\begin{tabular}{|p{0.18\textwidth}|p{0.36\textwidth}|p{0.36\textwidth}|}
-  \hline
-  & \textbf{Mitigated} & \textbf{Residual / new} \\ \hline
-  \textbf{Crossing in}
-    & ---
-    & \textcolor{linddundark}{\textbf{Detecting}} via mempool;
-      \textcolor{linddundark}{\textbf{Identifying}} via $A$ \\ \hline
-  \textbf{Inside}
-    & \textcolor{linddundark}{\textbf{Linking}} broken via ZK proof;
-      anonymity set grows while waiting
-    & \textcolor{linddundark}{\textbf{Detecting}} via timing if you
-      withdraw too soon \\ \hline
-  \textbf{Crossing out}
-    & \textcolor{linddundark}{\textbf{Identifying}} of $B$
-      --- relayer pays gas
-    & \textcolor{linddundark}{\textbf{Non-compliance}}: OFAC sanctioned Aug 2022,
-      delisted Mar 2025 (Semenov still SDN); relayer trusted for metadata privacy \\ \hline
-\end{tabular}}}
-
-\vspace{0.3em}
-\textit{\footnotesize Privacy is a property of each \emph{flow}, not ``the protocol'' ---
+\vspace{0.2em}
+\textit{\scriptsize Privacy is a property of each \emph{flow}, not ``the protocol'' ---
 LINDDUN forces you to reason crossing by crossing.}
 \end{frame}
 

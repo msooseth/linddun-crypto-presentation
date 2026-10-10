@@ -1,4 +1,4 @@
-\documentclass[aspectratio=169]{beamer}
+\documentclass[aspectratio=169,9pt]{beamer}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -12,8 +12,43 @@
 
 \usetheme{metropolis}
 
-\definecolor{linddundark}{rgb}{0.0, 0.4, 0.0}
-\definecolor{linddunpurple}{rgb}{0.45, 0.15, 0.60}
+% Look taken from the Devcon speaker template (template.pptx)
+\usepackage[defaultfam]{montserrat}
+\newcommand{\titlefont}{\fontseries{eb}\selectfont}
+
+\definecolor{devconink}{HTML}{36364C}
+\definecolor{devconblue}{HTML}{06038D}
+\definecolor{linddundark}{HTML}{00927A}
+\definecolor{linddunpurple}{HTML}{1F1A8F}
+
+\setbeamercolor{normal text}{fg=devconink}
+\setbeamercolor{frametitle}{fg=devconink, bg=}
+\setbeamertemplate{background canvas}{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{devcon2026/bg-content.jpg}}
+\setbeamersize{text margin left=1.2cm, text margin right=1.2cm}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\vskip0.7cm
+  \begin{beamercolorbox}[wd=\paperwidth, center]{frametitle}
+    \titlefont\Large\insertframetitle\strut
+  \end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \hfill{\scriptsize\insertframenumber}\hspace*{1.2cm}\vskip0.65cm}
+
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[inner sep=0] at (current page.center)
+      {\includegraphics[width=\paperwidth,height=\paperheight]{devcon2026/bg-title.jpg}};
+    \node[inner sep=0, anchor=south] at (current page.south)
+      {\includegraphics[width=\paperwidth,height=0.461\paperheight]{devcon2026/title-shade.png}};
+    \node[inner sep=0, anchor=north] at ([yshift=-0.006\paperheight]current page.north)
+      {\includegraphics[width=0.432\paperwidth]{devcon2026/devcon-logo.png}};
+    \node[anchor=north, text width=0.9\paperwidth, align=center, text=devconblue]
+      at ([yshift=-0.41\paperheight]current page.north)
+      {{\titlefont\huge\inserttitle}\\[0.4em]{\titlefont\insertsubtitle}};
+    \node[anchor=south, align=center, text=white]
+      at ([yshift=0.08\paperheight]current page.south)
+      {{\bfseries\insertauthor}\\{\footnotesize\insertdate}};
+  \end{tikzpicture}}
 
 \title{Naming the Harm}
 \subtitle{A privacy threat vocabulary for cypherpunks}
@@ -24,7 +59,7 @@
 % Small grey logo in the top-right of every non-title frame
 \addtobeamertemplate{frametitle}{}{%
   \begin{tikzpicture}[remember picture, overlay]
-    \node[anchor=east, xshift=-0.4cm, yshift=-0.55cm]
+    \node[anchor=east, xshift=-1.2cm, yshift=-1.05cm]
       at (current page.north east)
       {\includegraphics[height=0.55cm]{img/linddun-logo-grey.pdf}};
   \end{tikzpicture}%
@@ -41,9 +76,9 @@
 \begin{frame}[plain,noframenumbering]
 \titlepage
 \begin{tikzpicture}[remember picture, overlay]
-  \node[anchor=south east, xshift=-0.6cm, yshift=0.5cm]
+  \node[anchor=south east, xshift=-0.9cm, yshift=0.75cm]
     at (current page.south east)
-    {\includegraphics[height=1.4cm]{img/linddun-logo-grey.pdf}};
+    {\includegraphics[height=0.8cm]{img/linddun-logo-grey.pdf}};
 \end{tikzpicture}
 \end{frame}
 
@@ -182,8 +217,8 @@ be clean at one stage and disastrous at another.}
 % ------------------------------------------------------------
 \begin{frame}{The 7 privacy harms}
 \centering
-{\arrayrulecolor{lightgray}\large
-\begin{tabular}{cm{0.22\textwidth}m{0.6\textwidth}}
+{\arrayrulecolor{lightgray}
+\begin{tabular}{c>{\raggedright}m{0.3\textwidth}>{\raggedright\arraybackslash}m{0.55\textwidth}}
   \hline
   \includegraphics[height=0.95em]{img/link.pdf} &
   \textcolor{linddundark}{\textbf{L}inking}
@@ -207,7 +242,7 @@ be clean at one stage and disastrous at another.}
       & Deviating from privacy best practices, standards, and legislation \\ \hline
 \end{tabular}}
 
-\vspace{0.8em}
+\vspace{0.3em}
 \small\textit{Each harm is independently identifiable, mitigatable, and tradeable against utility.}
 \end{frame}
 

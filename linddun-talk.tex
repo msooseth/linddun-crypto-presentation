@@ -58,12 +58,15 @@
 \institute{}
 \date{\today}
 
-% Small grey logo in the top-right of every non-title frame
+\tikzset{linddunbadge/.style={fill=linddunpurple, rounded corners=3pt,
+  inner xsep=5pt, inner ysep=4pt}}
+
+% Logo badge in the top-right of every non-title frame
 \addtobeamertemplate{frametitle}{}{%
   \begin{tikzpicture}[remember picture, overlay]
-    \node[anchor=east, xshift=-1.2cm, yshift=-1.05cm]
+    \node[linddunbadge, anchor=east, xshift=-1.15cm, yshift=-1.05cm]
       at (current page.north east)
-      {\includegraphics[height=0.55cm]{img/linddun-logo-grey.pdf}};
+      {\includegraphics[height=0.45cm]{img/linddun-logo-white.pdf}};
   \end{tikzpicture}%
 }
 
@@ -78,9 +81,9 @@
 \begin{frame}[plain,noframenumbering]
 \titlepage
 \begin{tikzpicture}[remember picture, overlay]
-  \node[anchor=south east, xshift=-0.9cm, yshift=0.75cm]
+  \node[linddunbadge, anchor=south east, xshift=-0.9cm, yshift=0.75cm]
     at (current page.south east)
-    {\includegraphics[height=0.8cm]{img/linddun-logo-grey.pdf}};
+    {\includegraphics[height=0.7cm]{img/linddun-logo-white.pdf}};
 \end{tikzpicture}
 \end{frame}
 

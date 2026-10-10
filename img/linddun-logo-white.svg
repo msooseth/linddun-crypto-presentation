@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 988.27826 276.89844"
+   font-family="'Helvetica Neue', Inter, Arial, 'DejaVu Sans', sans-serif"
+   version="1.1"
+   id="svg23"
+   sodipodi:docname="linddun-logo.svg"
+   width="988.27826"
+   height="276.89844"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview23"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.48"
+     inkscape:cx="298.64865"
+     inkscape:cy="141.55405"
+     inkscape:window-width="3832"
+     inkscape:window-height="2112"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg23" />
+  <defs
+     id="defs1">
+    <style
+       id="style1">
+      .ink { fill: #ffffff; }
+      .stroke { stroke: #ffffff; stroke-width: 5; fill: none;
+                stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <!-- Wordmark, font-size 220, kerned by Helvetica Bold widths -->
+  <g
+     fill="#ffffff"
+     font-size="220px"
+     font-weight="900"
+     text-anchor="middle"
+     id="g7"
+     transform="translate(-192.33598,-155.25)">
+    <text
+       x="272"
+       y="430"
+       id="text1">L</text>
+    <text
+       x="370"
+       y="430"
+       id="text2">I</text>
+    <text
+       x="480"
+       y="430"
+       id="text3">N</text>
+    <text
+       x="639"
+       y="430"
+       id="text4">D</text>
+    <text
+       x="798"
+       y="430"
+       id="text5">D</text>
+    <text
+       x="957"
+       y="430"
+       id="text6">U</text>
+    <text
+       x="1116"
+       y="430"
+       id="text7">N</text>
+  </g>
+  <!-- L: Linking — chain links -->
+  <g
+     transform="matrix(1.5,0,0,1.5,50.609974,46.64189)"
+     id="g8">
+    <ellipse
+       cx="-13"
+       cy="0"
+       rx="22"
+       ry="12"
+       transform="rotate(-30)"
+       class="stroke"
+       id="ellipse7" />
+    <ellipse
+       cx="13"
+       cy="0"
+       rx="22"
+       ry="12"
+       transform="rotate(30)"
+       class="stroke"
+       id="ellipse8" />
+  </g>
+  <!-- I: Identifying — fingerprint -->
+  <g
+     transform="matrix(1.5,0,0,1.5,181.71807,56.10135)"
+     class="stroke"
+     id="g12">
+    <ellipse
+       cx="0"
+       cy="0"
+       rx="30"
+       ry="22"
+       id="ellipse9" />
+    <ellipse
+       cx="0"
+       cy="0"
+       rx="22"
+       ry="15"
+       id="ellipse10" />
+    <ellipse
+       cx="0"
+       cy="0"
+       rx="14"
+       ry="9"
+       id="ellipse11" />
+    <ellipse
+       cx="0"
+       cy="0"
+       rx="5"
+       ry="3"
+       class="ink"
+       stroke="none"
+       id="ellipse12" />
+  </g>
+  <!-- N: Non-repudiation — signed seal -->
+  <g
+     transform="matrix(1.5,0,0,1.5,294.42078,56.10135)"
+     id="g13">
+    <circle
+       cx="0"
+       cy="0"
+       r="26"
+       class="stroke"
+       id="circle12" />
+    <path
+       d="M -12,1 -3,12 15,-8"
+       class="stroke"
+       stroke-width="6"
+       id="path12" />
+  </g>
+  <!-- D: Detecting — eye -->
+  <g
+     transform="matrix(1.5,0,0,1.5,435.85321,55.42568)"
+     id="g14">
+    <path
+       d="M -32,0 Q 0,-22 32,0 0,22 -32,0 Z"
+       class="stroke"
+       id="path13" />
+    <circle
+       cx="0"
+       cy="0"
+       r="9"
+       class="ink"
+       id="circle13" />
+  </g>
+  <!-- D: Data Disclosure — broadcast -->
+  <g
+     transform="matrix(1.5,0,0,1.5,602.28564,71.64189)"
+     class="stroke"
+     id="g16">
+    <circle
+       cx="0"
+       cy="14"
+       r="4.5"
+       class="ink"
+       stroke="none"
+       id="circle14" />
+    <path
+       d="M -10,6 A 12,12 0 0 1 10,6"
+       id="path14" />
+    <path
+       d="m -20,-2 a 22,22 0 0 1 40,0"
+       id="path15" />
+    <path
+       d="m -30,-10 a 32,32 0 0 1 60,0"
+       id="path16" />
+  </g>
+  <!-- U: Unawareness — question mark -->
+  <g
+     transform="matrix(1.5,0,0,1.5,764.66402,54.75)"
+     id="g17">
+    <path
+       d="m -14,-18 q 0,-16 14,-16 14,0 14,16 0,8 -14,16 v 6"
+       class="stroke"
+       stroke-width="7"
+       id="path17" />
+    <circle
+       cx="0"
+       cy="22"
+       r="4.5"
+       class="ink"
+       id="circle17" />
+  </g>
+  <!-- N: Non-compliance — scales -->
+  <g
+     transform="matrix(1.5,0,0,1.5,923.66402,54.75)"
+     class="stroke"
+     id="g23">
+    <line
+       x1="0"
+       y1="-22"
+       x2="0"
+       y2="22"
+       id="line17" />
+    <circle
+       cx="0"
+       cy="-22"
+       r="3"
+       class="ink"
+       stroke="none"
+       id="circle18" />
+    <line
+       x1="-26"
+       y1="-10"
+       x2="26"
+       y2="-10"
+       id="line18" />
+    <line
+       x1="-26"
+       y1="-10"
+       x2="-30"
+       y2="6"
+       id="line19" />
+    <line
+       x1="-26"
+       y1="-10"
+       x2="-22"
+       y2="6"
+       id="line20" />
+    <line
+       x1="26"
+       y1="-10"
+       x2="30"
+       y2="6"
+       id="line21" />
+    <line
+       x1="26"
+       y1="-10"
+       x2="22"
+       y2="6"
+       id="line22" />
+    <path
+       d="m -32,6 q 6,7 12,0"
+       id="path22" />
+    <path
+       d="m 20,6 q 6,7 12,0"
+       id="path23" />
+    <line
+       x1="-12"
+       y1="22"
+       x2="12"
+       y2="22"
+       id="line23" />
+  </g>
+</svg>

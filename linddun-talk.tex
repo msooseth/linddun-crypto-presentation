@@ -19,6 +19,7 @@
 \definecolor{devconink}{HTML}{36364C}
 \definecolor{devconblue}{HTML}{06038D}
 \definecolor{devconorange}{HTML}{FE7B1A}
+\definecolor{devconpink}{HTML}{FF519A}
 \definecolor{linddundark}{HTML}{00927A}
 \definecolor{linddunpurple}{HTML}{1F1A8F}
 
@@ -530,8 +531,8 @@ LINDDUN forces you to reason crossing by crossing.}
   \draw[very thick,linddundark] (0,4.2) arc[start angle=90,end angle=0,
         x radius=7.5,y radius=4.2];
   \node[region,font=\scriptsize\itshape,text=linddundark,anchor=south west] at (0.1,4.2) {Pareto frontier};
-  \node[region,anchor=east] at (12.5,4.3) {Not achievable};
-  \node[region,anchor=west,align=left] at (0.3,0.5)
+  \node[region,text=devconpink!85!black,anchor=east] at (12.5,4.3) {Not achievable};
+  \node[region,text=devconorange!85!black,anchor=west,align=left] at (0.3,0.5)
         {Dominated\\[-1pt]\scriptsize\mdseries another option gives more of both};
 
   % on the frontier (angles 68, 48, 30, 11 degrees)

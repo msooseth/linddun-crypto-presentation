@@ -18,6 +18,7 @@
 
 \definecolor{devconink}{HTML}{36364C}
 \definecolor{devconblue}{HTML}{06038D}
+\definecolor{devconorange}{HTML}{FE7B1A}
 \definecolor{linddundark}{HTML}{00927A}
 \definecolor{linddunpurple}{HTML}{1F1A8F}
 
@@ -489,27 +490,48 @@ LINDDUN forces you to reason crossing by crossing.}
 \begin{frame}{Concrete tradeoffs --- privacy is not free}
 
 \centering
-\begin{tikzpicture}[>=Stealth,scale=0.92]
-  % axes
-  \draw[->] (0,0) -- (11.4,0) node[below left]{\small Privacy};
-  \draw[->] (0,0) -- (0,4.8)
-        node[above,align=left]{\small Cost};
+\begin{tikzpicture}[>=Stealth,scale=0.92,
+    lbl/.style={align=left,inner sep=2pt},
+    region/.style={font=\small\bfseries\itshape,text=devconink}]
+  % everything under the frontier is achievable; everything beyond it is not
+  \fill[linddundark!10] (0,0) -- (0,4.2) arc[start angle=90,end angle=0,
+        x radius=7.5,y radius=4.2] -- cycle;
+  \draw[->] (0,0) -- (12.6,0) node[below left]{\small Privacy};
+  \draw[->] (0,0) -- (0,4.9) node[above,align=left]{\small Convenience};
+  \draw[very thick,linddundark] (0,4.2) arc[start angle=90,end angle=0,
+        x radius=7.5,y radius=4.2];
+  \node[region,font=\scriptsize\itshape,text=linddundark,anchor=south west] at (0.1,4.2) {Pareto frontier};
+  \node[region,anchor=east] at (12.5,4.3) {Not achievable};
+  \node[region,anchor=west,align=left] at (0.3,0.5)
+        {Dominated\\[-1pt]\scriptsize\mdseries another option gives more of both};
 
-  % the x^2 cost curve: cheap to get SOME privacy, then steeply more expensive
-  \draw[very thick,linddundark]
-        plot[domain=0:2.05,samples=60] (\x*2.8,{\x*\x});
-
-  % Point A --- low cost / low privacy  (t=0.8 on the curve)
-  \fill[linddunpurple] (2.24,0.64) circle (3pt);
-  \node[right=5pt,align=left] at (2.24,0.64)
+  % on the frontier (angles 68, 48, 30, 11 degrees)
+  \fill[linddunpurple] (2.81,3.89) circle (3pt);
+  \node[lbl,anchor=south west] at (3.0,3.95)
         {\footnotesize\textbf{Use cash}\\[-1pt]
          \scriptsize hides purchase from bank};
-
-  % Point B --- high cost / high privacy  (t=1.9 on the curve)
-  \fill[linddunpurple] (5.32,3.61) circle (3pt);
-  \node[right=5pt,align=left] at (5.32,3.61)
-      {\footnotesize\textbf{Only burner devices \& accounts}\\[-1pt]
+  \fill[linddunpurple] (5.02,3.12) circle (3pt);
+  \node[lbl,anchor=west] at (5.5,3.25)
+        {\footnotesize\textbf{Stealth addresses}\\[-1pt]
+         \scriptsize fresh address per payment};
+  \fill[linddunpurple] (6.50,2.10) circle (3pt);
+  \node[lbl,anchor=west] at (6.75,2.10)
+        {\footnotesize\textbf{Shielded transactions}\\[-1pt]
+         \scriptsize hide sender, recipient, amount};
+  \fill[linddunpurple] (7.36,0.80) circle (3pt);
+  \node[lbl,anchor=west] at (7.6,0.80)
+        {\footnotesize\textbf{Only burner devices \& accounts}\\[-1pt]
          \scriptsize no cards, regularly recreated accounts};
+
+  % inside the frontier
+  \fill[devconorange] (0.6,2.75) circle (3pt);
+  \node[lbl,anchor=west] at (0.8,2.75)
+        {\footnotesize\textbf{Fresh wallet, KYC'd funding}\\[-1pt]
+         \scriptsize effort, still tied to your identity};
+  \fill[devconorange] (1.5,1.65) circle (3pt);
+  \node[lbl,anchor=west] at (1.7,1.65)
+        {\footnotesize\textbf{Centralized mixer}\\[-1pt]
+         \scriptsize fees, and the operator can link everything};
 \end{tikzpicture}
 
 \flushleft

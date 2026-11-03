@@ -459,28 +459,24 @@ alone was the breach.}
   \node[entity] (A) {Addr $A$};
   \node[store, right=1.3cm of A] (pool) {Pool};
   \node[process, right=1.3cm of pool] (wd) {Withdraw \\ (ZK)};
-  \node[entity, right=1.3cm of wd] (relayer) {Relayer};
-  \node[entity, right=1.3cm of relayer] (B) {Addr $B$};
+  \node[entity, right=2.6cm of wd] (B) {Addr $B$};
+  \node[entity, above=0.35cm of B.north west] (relayer) {Relayer};
 
   \draw[flow] (A) -- (pool);
   \draw[flow] (pool) -- (wd);
-  \draw[flow] (wd) -- (relayer);
-  \draw[flow] (relayer) -- (B);
+  \draw[flow] (relayer.west) -| node[font=\tiny, pos=0.3, above] {tx, pays gas} (wd.north);
+  \draw[flow] (wd) -- node[font=\tiny, pos=0.75, below] {funds} (B);
 
   \begin{scope}[on background layer]
     \node[draw=blue!55, dashed, thick, rounded corners=6pt,
           fit=(pool)(wd), inner sep=7pt, fill=blue!5,
-          label={[font=\footnotesize, blue!60!black]above:Smart-contract trust boundary}] (tb) {};
+          label={[font=\footnotesize, blue!60!black, anchor=south west]north west:Smart-contract trust boundary}] (tb) {};
   \end{scope}
 
-  \node[font=\tiny, anchor=south east, inner sep=0pt] at (B.east |- tb.north)
-    {\textcolor{linddundark}{$\blacksquare$} mitigated\quad
-     \textcolor{devconorange}{$\blacksquare$} residual / new\quad
-     \textcolor{devconink!30}{$\blacksquare$} not examined};
 
   % harms hang off the three places where data crosses the trust boundary
   \coordinate (xin)  at ($(A.east)!0.5!(pool.west)$);
-  \coordinate (xout) at ($(wd.east)!0.5!(relayer.west)$);
+  \coordinate (xout) at ($(wd.east)!0.5!(B.west)$);
   \coordinate (top)  at ([yshift=-0.35cm]tb.south);
   \foreach \c in {xin, xout} \fill[devconink!50] (\c) circle (1.5pt);
   \draw[conn] (xin) -- (xin |- top);
@@ -515,6 +511,10 @@ alone was the breach.}
     {\harmicon{unawareness.pdf}Unawareness};
   \node[score, none, right=3pt of s6] (s7)
     {\harmicon{non-comliance.pdf}Non-compliance};
+  \node[font=\tiny, anchor=north east, inner sep=0pt] at ([yshift=-4pt]s7.south east)
+    {\textcolor{linddundark}{$\blacksquare$} mitigated\quad
+     \textcolor{devconorange}{$\blacksquare$} residual / new\quad
+     \textcolor{devconink!30}{$\blacksquare$} not examined};
 \end{tikzpicture}
 
 \vspace{0.2em}

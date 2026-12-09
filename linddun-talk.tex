@@ -1,4 +1,4 @@
-\documentclass[aspectratio=169]{beamer}
+\documentclass[aspectratio=169,9pt]{beamer}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -8,25 +8,68 @@
 \usepackage{array}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
 
 \usetheme{metropolis}
 
-\definecolor{linddundark}{rgb}{0.0, 0.4, 0.0}
-\definecolor{linddunpurple}{rgb}{0.45, 0.15, 0.60}
+% Look taken from the Devcon speaker template (template.pptx)
+\usepackage[defaultfam]{montserrat}
+\newcommand{\titlefont}{\fontseries{eb}\selectfont}
+
+\definecolor{devconink}{HTML}{36364C}
+\definecolor{devconblue}{HTML}{06038D}
+\definecolor{devconorange}{HTML}{FE7B1A}
+\definecolor{devconpink}{HTML}{FF519A}
+\definecolor{linddundark}{HTML}{00927A}
+\definecolor{linddunpurple}{HTML}{1F1A8F}
+
+\setbeamercolor{normal text}{fg=devconink}
+\setbeamercolor{frametitle}{fg=devconink, bg=}
+\setbeamertemplate{background canvas}{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{devcon2026/bg-content.jpg}}
+\setbeamersize{text margin left=1.2cm, text margin right=1.2cm}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\vskip0.7cm
+  \begin{beamercolorbox}[wd=\paperwidth, center]{frametitle}
+    \titlefont\Large\insertframetitle\strut
+  \end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \hfill{\scriptsize\insertframenumber}\hspace*{1.2cm}\vskip0.65cm}
+
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[inner sep=0] at (current page.center)
+      {\includegraphics[width=\paperwidth,height=\paperheight]{devcon2026/bg-title.jpg}};
+    \node[inner sep=0, anchor=south] at (current page.south)
+      {\includegraphics[width=\paperwidth,height=0.461\paperheight]{devcon2026/title-shade.png}};
+    \node[inner sep=0, anchor=north] at ([yshift=-0.006\paperheight]current page.north)
+      {\includegraphics[width=0.432\paperwidth]{devcon2026/devcon-logo.png}};
+    \node[anchor=north, text width=0.9\paperwidth, align=center, text=devconblue]
+      at ([yshift=-0.41\paperheight]current page.north)
+      {{\titlefont\huge\inserttitle}\\[0.4em]{\titlefont\insertsubtitle}};
+    \node[anchor=south, align=center, text=white]
+      at ([yshift=0.08\paperheight]current page.south)
+      {{\bfseries\insertauthor}\\{\footnotesize\insertdate}};
+  \end{tikzpicture}}
 
 \title{Naming the Harm}
 \subtitle{A privacy threat vocabulary for cypherpunks}
-\author{Daniel Calderon, Mate Soos}
+\author{Daniel Calderón, Máté Soós}
 \institute{}
 \date{\today}
 
-% Small grey logo in the top-right of every non-title frame
+% Badge shaded like the Ethereum diamonds in the title artwork
+\definecolor{diamondrose}{HTML}{F0C8FA}
+\definecolor{diamondmint}{HTML}{AEEFE8}
+\tikzset{linddunbadge/.style={left color=diamondrose, right color=diamondmint,
+  draw=linddunpurple!45, rounded corners=3pt, inner xsep=5pt, inner ysep=4pt}}
+
+% Logo badge in the top-right of every non-title frame
 \addtobeamertemplate{frametitle}{}{%
   \begin{tikzpicture}[remember picture, overlay]
-    \node[anchor=east, xshift=-0.4cm, yshift=-0.55cm]
+    \node[linddunbadge, anchor=east, xshift=-1.15cm, yshift=-1.05cm]
       at (current page.north east)
-      {\includegraphics[height=0.55cm]{img/linddun-logo-grey.pdf}};
+      {\includegraphics[height=0.45cm]{img/linddun-logo-indigo.pdf}};
   \end{tikzpicture}%
 }
 
@@ -41,9 +84,9 @@
 \begin{frame}[plain,noframenumbering]
 \titlepage
 \begin{tikzpicture}[remember picture, overlay]
-  \node[anchor=south east, xshift=-0.6cm, yshift=0.5cm]
+  \node[linddunbadge, anchor=south east, xshift=-0.9cm, yshift=0.75cm]
     at (current page.south east)
-    {\includegraphics[height=1.4cm]{img/linddun-logo-grey.pdf}};
+    {\includegraphics[height=0.7cm]{img/linddun-logo-indigo.pdf}};
 \end{tikzpicture}
 \end{frame}
 
@@ -54,15 +97,13 @@
         unlicensed money transmission. Jury hung on the
         money-laundering and IEEPA-sanctions counts;
         \emph{Writing privacy code is being prosecuted as a crime.}
-  \item \textbf{Tornado Cash}: OFAC-sanctioned Aug 2022;
-        in 2024 held OFAC exceeded
-        its authority over smart contracts; Treasury delisted 2025
-        (Semenov still SDN under the DPRK
-sanctions program). \emph{The reversals don't undo the chill on developers}
-  \item \textbf{Chain analysis as an industry}: Chainalysis, Elliptic, TRM Labs ---
-        provide clustering and attribution services to exchanges, regulators, and law enforcement
-    \item \textbf{KYC leaks}: Ledger \& exchange breaches ---
-        real identities tied to on-chain history
+  \item \textbf{Tornado Cash}: OFAC-sanctioned Aug 2022; Treasury took it off
+        the sanctions list in 2025, but Semenov still SDN under the DPRK
+        sanctions program. \emph{The reversals don't undo the chill on developers}
+  % \item \textbf{Chain analysis as an industry}: Chainalysis, Elliptic, TRM Labs ---
+  %       provide clustering and attribution services to exchanges, regulators, and law enforcement
+  %   \item \textbf{KYC leaks}: Ledger \& exchange breaches ---
+  %       real identities tied to on-chain history
   % \item \textbf{Doxxing-by-default}: post your ENS to Twitter, expose
   %       your full transaction history forever
   \item \textbf{Mempool surveillance}: MEV searchers and front-runners
@@ -84,13 +125,12 @@ violated and \emph{how}.}
 \end{itemize}
 
 \smallskip
-\textbf{Why this matters for cypherpunks.}
+\textbf{Why this matters}
 \begin{itemize}
-  \item A KYC database can be \emph{perfectly secure} and a privacy
-        disaster --- central aggregation, secondary use, leak risk
-  \item A signed on-chain transaction is a \emph{security feature}
-        (authenticity, integrity) and a privacy disaster
-        (public, eternal attribution)
+  \item A KYC database can be \emph{perfectly secure} and a privacy disaster:\\
+        \emph{central aggregation, secondary use, leak risk}
+  \item A signed on-chain transaction is a \emph{security feature} and a privacy disaster:\\
+        \emph{public, eternal attribution}
 \end{itemize}
 
 \vfill
@@ -182,8 +222,8 @@ be clean at one stage and disastrous at another.}
 % ------------------------------------------------------------
 \begin{frame}{The 7 privacy harms}
 \centering
-{\arrayrulecolor{lightgray}\large
-\begin{tabular}{cm{0.22\textwidth}m{0.6\textwidth}}
+{\arrayrulecolor{lightgray}
+\begin{tabular}{c>{\raggedright}m{0.3\textwidth}>{\raggedright\arraybackslash}m{0.55\textwidth}}
   \hline
   \includegraphics[height=0.95em]{img/link.pdf} &
   \textcolor{linddundark}{\textbf{L}inking}
@@ -207,7 +247,7 @@ be clean at one stage and disastrous at another.}
       & Deviating from privacy best practices, standards, and legislation \\ \hline
 \end{tabular}}
 
-\vspace{0.8em}
+\vspace{0.3em}
 \small\textit{Each harm is independently identifiable, mitigatable, and tradeable against utility.}
 \end{frame}
 
@@ -215,7 +255,6 @@ be clean at one stage and disastrous at another.}
 % Dedicated PETs slide commented out: each per-harm slide already names
 % the relevant PET, so this overview was redundant. Restore by removing
 % the \iffalse ... \fi wrapper.
-\iffalse
 \begin{frame}{Privacy-Enhancing Technologies (PETs)}
 \textbf{Hard PETs} --- assume the adversary \emph{is} the third party; minimize data at source:
 \begin{itemize}
@@ -236,7 +275,6 @@ be clean at one stage and disastrous at another.}
 \textit{The cypherpunk default is hard PETs --- and crypto is full of them.
 Soft PETs ask you to trust the operator.}
 \end{frame}
-\fi
 
 % ------------------------------------------------------------
 \begin{frame}{\harmicon{link.pdf}1. Linking}
@@ -277,27 +315,27 @@ address
 recipient, amount
 \end{frame}
 
+% % ------------------------------------------------------------
+% \begin{frame}{\harmicon{non-repudiatio.pdf}3. Non-repudiation}
+% \textcolor{linddunpurple}{\textbf{Definition.}} Attributing a claim to an individual ---
+% eliminating plausible deniability.
+
+% \smallskip
+% \textcolor{linddunpurple}{\textbf{Real-world.}} \textbf{Nebraska abortion case (2022)}: Meta
+% surrendered Facebook Messenger DMs between a mother and her 17-year-old
+% daughter under warrant; both pleaded guilty. \emph{Messages they
+% thought were ephemeral became durable courtroom evidence.}
+
+% \smallskip
+% \textcolor{linddunpurple}{\textbf{Crypto.}} Every signed transaction is permanent, public evidence
+
+% \smallskip
+% \textcolor{linddunpurple}{\textbf{Mitigation.}} \textbf{shielded transactions} (Zcash) leave
+% no public attribution
+% \end{frame}
+
 % ------------------------------------------------------------
-\begin{frame}{\harmicon{non-repudiatio.pdf}3. Non-repudiation}
-\textcolor{linddunpurple}{\textbf{Definition.}} Attributing a claim to an individual ---
-eliminating plausible deniability.
-
-\smallskip
-\textcolor{linddunpurple}{\textbf{Real-world.}} \textbf{Nebraska abortion case (2022)}: Meta
-surrendered Facebook Messenger DMs between a mother and her 17-year-old
-daughter under warrant; both pleaded guilty. \emph{Messages they
-thought were ephemeral became durable courtroom evidence.}
-
-\smallskip
-\textcolor{linddunpurple}{\textbf{Crypto.}} Every signed transaction is permanent, public evidence
-
-\smallskip
-\textcolor{linddunpurple}{\textbf{Mitigation.}} \textbf{shielded transactions} (Zcash) leave
-no public attribution
-\end{frame}
-
-% ------------------------------------------------------------
-\begin{frame}{\harmicon{detectability.pdf}4. Detecting}
+\begin{frame}{\harmicon{detectability.pdf}3. Detecting}
 \textcolor{linddunpurple}{\textbf{Definition.}} Deducing the involvement of an individual through
 observation --- even without seeing content.
 
@@ -394,89 +432,146 @@ alone was the breach.}
 % each card names a hotspot, asks diagnostic questions, and lists example violations}
 % \end{frame}
 
-% % ------------------------------------------------------------
-% \begin{frame}{Tornado Cash as a DFD}
-% \centering
-% \begin{tikzpicture}[
-%   font=\small,
-%   entity/.style={draw, rectangle, minimum width=1.5cm, minimum height=0.85cm},
-%   process/.style={draw, circle, minimum size=1.3cm, align=center, font=\footnotesize},
-%   store/.style={draw, cylinder, shape border rotate=90, aspect=0.25,
-%                 minimum width=1.5cm, minimum height=1.0cm},
-%   flow/.style={-{Stealth[length=2.5mm]}, thick}
-% ]
-%   \node[entity] (A) {Addr $A$};
-%   \node[process, right=0.9cm of A] (dep) {Deposit};
-%   \node[store, right=0.9cm of dep] (pool) {Pool};
-%   \node[process, right=0.9cm of pool] (wd) {Withdraw \\ (ZK)};
-%   \node[entity, right=0.9cm of wd] (relayer) {Relayer};
-%   \node[entity, right=0.9cm of relayer] (B) {Addr $B$};
+% ------------------------------------------------------------
+\begin{frame}{Tornado Cash as a DFD}
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  entity/.style={draw, rectangle, minimum width=1.5cm, minimum height=0.8cm, align=center},
+  process/.style={draw, circle, minimum size=1.25cm, align=center, font=\footnotesize},
+  store/.style={draw, cylinder, shape border rotate=90, aspect=0.25,
+                minimum width=1.5cm, minimum height=0.95cm},
+  flow/.style={-{Stealth[length=2.5mm]}, thick},
+  tag/.style={rounded corners=3pt, inner sep=3pt, align=left, font=\footnotesize,
+              anchor=north west, text width=2.95cm, execute at begin node={\hyphenpenalty=10000\relax}},
+  mit/.style={fill=linddundark!14, draw=linddundark!70},
+  res/.style={fill=devconorange!16, draw=devconorange!80},
+  none/.style={fill=devconink!6, draw=devconink!25, text=devconink!60},
+  conn/.style={devconink!50, densely dotted, thick},
+  head/.style={font=\footnotesize\bfseries, anchor=north west, inner sep=2pt},
+  score/.style={rounded corners=6pt, inner xsep=4pt, inner ysep=2pt, font=\scriptsize,
+                anchor=west}
+]
+  \node[entity] (A) {Addr $A$};
+  \node[store, right=1.3cm of A] (pool) {Pool};
+  \node[process, right=1.3cm of pool] (wd) {Withdraw \\ (ZK)};
+  \node[entity, anchor=west] (relayer) at ([xshift=1.3cm, yshift=0.55cm]wd.east) {Relayer};
+  \node[entity, right=1.2cm of relayer] (note) {Deposit\\note};
+  \node[entity, below=0.3cm of note] (B) {Addr $B$};
 
-%   \draw[flow] (A) -- (dep);
-%   \draw[flow] (dep) -- (pool);
-%   \draw[flow] (pool) -- (wd);
-%   \draw[flow] (wd) -- (relayer);
-%   \draw[flow] (relayer) -- (B);
+  \draw[flow] (A) -- (pool);
+  \draw[flow] (pool) -- (wd);
+  \draw[flow, thin] (note) -- (relayer);
+  \draw[flow, thin] (relayer) -- (wd);
+  \draw[flow] (wd) -- (B);
 
-%   \begin{scope}[on background layer]
-%     \node[draw=blue!55, dashed, thick, rounded corners=6pt,
-%           fit=(dep)(pool)(wd), inner sep=8pt, fill=blue!5,
-%           label={[font=\footnotesize, blue!60!black]above:Smart-contract trust boundary}] {};
-%   \end{scope}
-% \end{tikzpicture}
+  \begin{scope}[on background layer]
+    \node[draw=blue!55, dashed, thick, rounded corners=6pt,
+          fit=(pool)(wd), inner sep=7pt, fill=blue!5,
+          label={[font=\footnotesize, blue!60!black, anchor=south west]north west:Smart-contract trust boundary}] (tb) {};
+  \end{scope}
 
-% \vspace{0.6em}
-% {\footnotesize
-% {\arrayrulecolor{lightgray}
-% \begin{tabular}{|p{0.18\textwidth}|p{0.36\textwidth}|p{0.36\textwidth}|}
-%   \hline
-%   & \textbf{Mitigated} & \textbf{Residual / new} \\ \hline
-%   \textbf{Crossing in}
-%     & ---
-%     & \textcolor{linddundark}{\textbf{Detecting}} via mempool;
-%       \textcolor{linddundark}{\textbf{Identifying}} via $A$ \\ \hline
-%   \textbf{Inside}
-%     & \textcolor{linddundark}{\textbf{Linking}} broken via ZK proof;
-%       anonymity set grows while waiting
-%     & \textcolor{linddundark}{\textbf{Detecting}} via timing if you
-%       withdraw too soon \\ \hline
-%   \textbf{Crossing out}
-%     & \textcolor{linddundark}{\textbf{Identifying}} of $B$
-%       --- relayer pays gas
-%     & \textcolor{linddundark}{\textbf{Non-compliance}}: OFAC sanctioned Aug 2022,
-%       delisted Mar 2025 (Semenov still SDN); relayer trusted for metadata privacy \\ \hline
-% \end{tabular}}}
 
-% \vspace{0.3em}
-% \textit{\footnotesize Privacy is a property of each \emph{flow}, not ``the protocol'' ---
-% LINDDUN forces you to reason crossing by crossing.}
-% \end{frame}
+  % harms hang off the three places where data crosses the trust boundary
+  \coordinate (xin)  at ($(A.east)!0.5!(pool.west)$);
+  \coordinate (xout) at ($(wd.center)!0.55!(B.center)$);
+  \coordinate (top)  at ([yshift=-0.35cm]tb.south);
+  \foreach \c in {xin, xout} \fill[devconink!50] (\c) circle (1.5pt);
+  \draw[conn] (xin) -- (xin |- top);
+  \draw[conn] (tb.south) -- (tb.south |- top);
+  \draw[conn] (xout) -- (xout |- top);
+
+  \node[head] (hin)  at (A.west |- top) {Crossing in};
+  \node[head] (hmid) at ([xshift=3.4cm]A.west |- top) {Inside};
+  \node[head] (hout) at ([xshift=6.8cm]A.west |- top) {Crossing out};
+
+  \node[tag, res] (i1) at (hin.south west)
+    {\harmicon{detectability.pdf}\textbf{Detecting} via mempool: Addr~$A$ uses a mixer};
+
+  \node[tag, mit] (m1) at (hmid.south west)
+    {\harmicon{link.pdf}\textbf{Linking} broken via ZK proof};
+
+  \node[tag, mit] (o1) at (hout.south west)
+    {\harmicon{identify.pdf}\textbf{Identifying} of actors: relayer pays gas};
+
+  \node[tag, res] (o2) at ([xshift=3.4cm]hout.south west)
+    {\harmicon{detectability.pdf}\textbf{Detecting} via mempool: Addr~$B$ funded by mixer};
+  \draw[conn] (xout) -- (o2.north);
+
+  \node[fit=(i1)(m1)(o1)(o2), inner sep=0] (tags) {};
+
+  % scorecard across all seven harms
+  \node[score, mit] (s1) at ([yshift=-0.45cm]A.west |- tags.south)
+    {\harmicon{link.pdf}Linking};
+  \node[score, mit, right=3pt of s1] (s2)
+    {\harmicon{identify.pdf}Identifying};
+  \node[score, none, right=3pt of s2] (s3)
+    {\harmicon{non-repudiatio.pdf}Non-repud.};
+  \node[score, res, right=3pt of s3] (s4)
+    {\harmicon{detectability.pdf}Detecting};
+  \node[score, none, right=3pt of s4] (s5)
+    {\harmicon{discovery.pdf}Disclosure};
+  \node[score, none, right=3pt of s5] (s6)
+    {\harmicon{unawareness.pdf}Unawareness};
+  \node[score, none, right=3pt of s6] (s7)
+    {\harmicon{non-comliance.pdf}Non-compliance};
+  \node[font=\tiny, anchor=north east, inner sep=0pt] at ([yshift=-4pt]s7.south east)
+    {\textcolor{linddundark}{$\blacksquare$} mitigated\quad
+     \textcolor{devconorange}{$\blacksquare$} residual / new\quad
+     \textcolor{devconink!30}{$\blacksquare$} not examined};
+\end{tikzpicture}
+
+\vspace{0.2em}
+\textit{\scriptsize Privacy is a property of each \emph{flow}, not ``the protocol'' ---
+LINDDUN forces you to reason crossing by crossing.}
+\end{frame}
 
 % ------------------------------------------------------------
 \begin{frame}{Concrete tradeoffs --- privacy is not free}
 
 \centering
-\begin{tikzpicture}[>=Stealth,scale=0.92]
-  % axes
-  \draw[->] (0,0) -- (11.4,0) node[below left]{\small Privacy};
-  \draw[->] (0,0) -- (0,4.8)
-        node[above,align=left]{\small Cost};
+\begin{tikzpicture}[>=Stealth,scale=0.92,
+    lbl/.style={align=left,inner sep=2pt},
+    region/.style={font=\small\bfseries\itshape,text=devconink}]
+  % everything under the frontier is achievable; everything beyond it is not
+  \fill[linddundark!10] (0,0) -- (0,4.2) arc[start angle=90,end angle=0,
+        x radius=7.5,y radius=4.2] -- cycle;
+  \draw[->] (0,0) -- (12.6,0) node[below left]{\small Privacy};
+  \draw[->] (0,0) -- (0,4.9) node[above,align=left]{\small Convenience};
+  \draw[very thick,linddundark] (0,4.2) arc[start angle=90,end angle=0,
+        x radius=7.5,y radius=4.2];
+  \node[region,font=\scriptsize\itshape,text=linddundark,anchor=south west] at (0.1,4.2) {Pareto frontier};
+  \node[region,text=devconpink!85!black,anchor=east] at (12.5,4.3) {Not achievable};
+  \node[region,text=devconorange!85!black,anchor=west,align=left] at (0.3,0.5)
+        {Dominated\\[-1pt]\scriptsize\mdseries another option gives more of both};
 
-  % the x^2 cost curve: cheap to get SOME privacy, then steeply more expensive
-  \draw[very thick,linddundark]
-        plot[domain=0:2.05,samples=60] (\x*2.8,{\x*\x});
-
-  % Point A --- low cost / low privacy  (t=0.8 on the curve)
-  \fill[linddunpurple] (2.24,0.64) circle (3pt);
-  \node[right=5pt,align=left] at (2.24,0.64)
+  % on the frontier (angles 68, 48, 30, 11 degrees)
+  \fill[linddunpurple] (2.81,3.89) circle (3pt);
+  \node[lbl,anchor=south west] at (3.0,3.95)
+        {\footnotesize\textbf{Stealth addresses}\\[-1pt]
+         \scriptsize fresh address per payment};
+  \fill[linddunpurple] (5.02,3.12) circle (3pt);
+  \node[lbl,anchor=west] at (5.5,3.25)
+        {\footnotesize\textbf{Shielded transactions}\\[-1pt]
+         \scriptsize hide sender, recipient, amount};
+  \fill[linddunpurple] (6.50,2.10) circle (3pt);
+  \node[lbl,anchor=west] at (6.75,2.10)
+        {\footnotesize\textbf{Only burner devices \& accounts}\\[-1pt]
+         \scriptsize no cards, regularly recreated accounts};
+  \fill[linddunpurple] (7.36,0.80) circle (3pt);
+  \node[lbl,anchor=west] at (7.6,0.80)
         {\footnotesize\textbf{Use cash}\\[-1pt]
          \scriptsize hides purchase from bank};
 
-  % Point B --- high cost / high privacy  (t=1.9 on the curve)
-  \fill[linddunpurple] (5.32,3.61) circle (3pt);
-  \node[right=5pt,align=left] at (5.32,3.61)
-      {\footnotesize\textbf{Only burner devices \& accounts}\\[-1pt]
-         \scriptsize no cards, regularly recreated accounts};
+  % inside the frontier
+  \fill[devconorange] (0.6,2.75) circle (3pt);
+  \node[lbl,anchor=west] at (0.8,2.75)
+        {\footnotesize\textbf{Fresh wallet, KYC'd funding}\\[-1pt]
+         \scriptsize effort, still tied to your identity};
+  \fill[devconorange] (1.5,1.65) circle (3pt);
+  \node[lbl,anchor=west] at (1.7,1.65)
+        {\footnotesize\textbf{Centralized mixer}\\[-1pt]
+         \scriptsize fees, and the operator can link everything};
 \end{tikzpicture}
 
 \flushleft
@@ -539,30 +634,30 @@ using both \textbf{technical} and organizational processes.
 \fi
 
 % ------------------------------------------------------------
-\begin{frame}{What LINDDUN does \emph{not} model}
-\begin{itemize}
-  \item \textbf{Adversary-agnostic.} A state intelligence agency, a chain
-        analysis firm, and a curious neighbor are the same ``adversary'' to
-        LINDDUN.
-  \item \textbf{No power asymmetry.} The harm to a journalist surveilled by
-        their government is not the harm of an ad-tracking pixel ---
-        LINDDUN treats both as ``Identifying.''
-  \item \textbf{No coercion.} A consent dialog satisfies \emph{Unawareness} ---
-        but consent under threat of being unbanked, deplatformed, or denied
-        service is not consent.
-  \item \textbf{No political economy.} Who profits from the data? Who is
-        forced to produce it? LINDDUN doesn't ask.
-\end{itemize}
+% \begin{frame}{What LINDDUN does \emph{not} model}
+% \begin{itemize}
+%   \item \textbf{Adversary-agnostic.} A state intelligence agency, a chain
+%         analysis firm, and a curious neighbor are the same ``adversary'' to
+%         LINDDUN.
+%   \item \textbf{No power asymmetry.} The harm to a journalist surveilled by
+%         their government is not the harm of an ad-tracking pixel ---
+%         LINDDUN treats both as ``Identifying.''
+%   \item \textbf{No coercion.} A consent dialog satisfies \emph{Unawareness} ---
+%         but consent under threat of being unbanked, deplatformed, or denied
+%         service is not consent.
+%   \item \textbf{No political economy.} Who profits from the data? Who is
+%         forced to produce it? LINDDUN doesn't ask.
+% \end{itemize}
 
-\vfill
-\textit{LINDDUN is a precise vocabulary, not a political theory.
-Bring your own politics.}
-\end{frame}
+% \vfill
+% \textit{LINDDUN is a precise vocabulary, not a political theory.
+% Bring your own politics.}
+% \end{frame}
 
 % ------------------------------------------------------------
 \begin{frame}{Takeaways}
 \begin{itemize}
-  \item LINDDUN gives cypherpunks a \textbf{precise vocabulary} for privacy
+  \item LINDDUN gives us a \textbf{precise vocabulary} for privacy
         harms --- the same one regulators use. Speak it fluently to argue back.
   \item Each of the 7 harms maps to \textbf{concrete crypto attack patterns}
         and to a \textbf{matching PET}.

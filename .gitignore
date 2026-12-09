@@ -9,6 +9,7 @@
 /linddun-talk.fdb_latexmk
 /linddun-talk.aux
 *.pdf
+!/devcon-mumbai-2026-naming-the-harm.pdf
 daniel.pptx
 devcon-application.txt
 linddunn.zip

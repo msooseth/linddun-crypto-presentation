@@ -54,7 +54,7 @@
 
 \title{Naming the Harm}
 \subtitle{A privacy threat vocabulary for cypherpunks}
-\author{Daniel Calderon, Mate Soos}
+\author{Daniel Calderón, Máté Soós}
 \institute{}
 \date{\today}
 
@@ -97,11 +97,9 @@
         unlicensed money transmission. Jury hung on the
         money-laundering and IEEPA-sanctions counts;
         \emph{Writing privacy code is being prosecuted as a crime.}
-  \item \textbf{Tornado Cash}: OFAC-sanctioned Aug 2022;
-        in 2024 held OFAC exceeded
-        its authority over smart contracts; Treasury delisted 2025
-        (Semenov still SDN under the DPRK
-sanctions program). \emph{The reversals don't undo the chill on developers}
+  \item \textbf{Tornado Cash}: OFAC-sanctioned Aug 2022; Treasury took it off
+        the sanctions list in 2025, but Semenov still SDN under the DPRK
+        sanctions program. \emph{The reversals don't undo the chill on developers}
   % \item \textbf{Chain analysis as an industry}: Chainalysis, Elliptic, TRM Labs ---
   %       provide clustering and attribution services to exchanges, regulators, and law enforcement
   %   \item \textbf{KYC leaks}: Ledger \& exchange breaches ---
@@ -127,13 +125,12 @@ violated and \emph{how}.}
 \end{itemize}
 
 \smallskip
-\textbf{Why this matters for cypherpunks.}
+\textbf{Why this matters}
 \begin{itemize}
-  \item A KYC database can be \emph{perfectly secure} and a privacy
-        disaster --- central aggregation, secondary use, leak risk
-  \item A signed on-chain transaction is a \emph{security feature}
-        (authenticity, integrity) and a privacy disaster
-        (public, eternal attribution)
+  \item A KYC database can be \emph{perfectly secure} and a privacy disaster:\\
+        \emph{central aggregation, secondary use, leak risk}
+  \item A signed on-chain transaction is a \emph{security feature} and a privacy disaster:\\
+        \emph{public, eternal attribution}
 \end{itemize}
 
 \vfill
@@ -440,14 +437,13 @@ alone was the breach.}
 \centering
 \begin{tikzpicture}[
   font=\small,
-  entity/.style={draw, rectangle, minimum width=1.5cm, minimum height=0.8cm},
+  entity/.style={draw, rectangle, minimum width=1.5cm, minimum height=0.8cm, align=center},
   process/.style={draw, circle, minimum size=1.25cm, align=center, font=\footnotesize},
   store/.style={draw, cylinder, shape border rotate=90, aspect=0.25,
                 minimum width=1.5cm, minimum height=0.95cm},
   flow/.style={-{Stealth[length=2.5mm]}, thick},
   tag/.style={rounded corners=3pt, inner sep=3pt, align=left, font=\footnotesize,
-              anchor=north west, text width=3.1cm},
-  wide/.style={text width=5.4cm},
+              anchor=north west, text width=2.95cm, execute at begin node={\hyphenpenalty=10000\relax}},
   mit/.style={fill=linddundark!14, draw=linddundark!70},
   res/.style={fill=devconorange!16, draw=devconorange!80},
   none/.style={fill=devconink!6, draw=devconink!25, text=devconink!60},
@@ -459,13 +455,15 @@ alone was the breach.}
   \node[entity] (A) {Addr $A$};
   \node[store, right=1.3cm of A] (pool) {Pool};
   \node[process, right=1.3cm of pool] (wd) {Withdraw \\ (ZK)};
-  \node[entity, right=2.6cm of wd] (B) {Addr $B$};
-  \node[entity, above=0.35cm of B.north west] (relayer) {Relayer};
+  \node[entity, anchor=west] (relayer) at ([xshift=1.3cm, yshift=0.55cm]wd.east) {Relayer};
+  \node[entity, right=1.2cm of relayer] (note) {Deposit\\note};
+  \node[entity, below=0.3cm of note] (B) {Addr $B$};
 
   \draw[flow] (A) -- (pool);
   \draw[flow] (pool) -- (wd);
-  \draw[flow] (relayer.west) -| node[font=\tiny, pos=0.3, above] {tx, pays gas} (wd.north);
-  \draw[flow] (wd) -- node[font=\tiny, pos=0.75, below] {funds} (B);
+  \draw[flow, thin] (note) -- (relayer);
+  \draw[flow, thin] (relayer) -- (wd);
+  \draw[flow] (wd) -- (B);
 
   \begin{scope}[on background layer]
     \node[draw=blue!55, dashed, thick, rounded corners=6pt,
@@ -476,7 +474,7 @@ alone was the breach.}
 
   % harms hang off the three places where data crosses the trust boundary
   \coordinate (xin)  at ($(A.east)!0.5!(pool.west)$);
-  \coordinate (xout) at ($(wd.east)!0.5!(B.west)$);
+  \coordinate (xout) at ($(wd.center)!0.55!(B.center)$);
   \coordinate (top)  at ([yshift=-0.35cm]tb.south);
   \foreach \c in {xin, xout} \fill[devconink!50] (\c) circle (1.5pt);
   \draw[conn] (xin) -- (xin |- top);
@@ -484,20 +482,26 @@ alone was the breach.}
   \draw[conn] (xout) -- (xout |- top);
 
   \node[head] (hin)  at (A.west |- top) {Crossing in};
-  \node[head] (hmid) at ([xshift=3.6cm]A.west |- top) {Inside};
-  \node[head] (hout) at ([xshift=7.3cm]A.west |- top) {Crossing out};
+  \node[head] (hmid) at ([xshift=3.4cm]A.west |- top) {Inside};
+  \node[head] (hout) at ([xshift=6.8cm]A.west |- top) {Crossing out};
 
   \node[tag, res] (i1) at (hin.south west)
-    {\harmicon{detectability.pdf}\textbf{Detecting} via mempool and timing};
+    {\harmicon{detectability.pdf}\textbf{Detecting} via mempool: Addr~$A$ uses a mixer};
 
   \node[tag, mit] (m1) at (hmid.south west)
     {\harmicon{link.pdf}\textbf{Linking} broken via ZK proof};
 
-  \node[tag, wide, mit] (o1) at (hout.south west)
-    {\harmicon{identify.pdf}\textbf{Identifying} of $B$ --- relayer pays gas};
+  \node[tag, mit] (o1) at (hout.south west)
+    {\harmicon{identify.pdf}\textbf{Identifying} of actors: relayer pays gas};
+
+  \node[tag, res] (o2) at ([xshift=3.4cm]hout.south west)
+    {\harmicon{detectability.pdf}\textbf{Detecting} via mempool: Addr~$B$ funded by mixer};
+  \draw[conn] (xout) -- (o2.north);
+
+  \node[fit=(i1)(m1)(o1)(o2), inner sep=0] (tags) {};
 
   % scorecard across all seven harms
-  \node[score, mit] (s1) at ([yshift=-0.45cm]A.west |- i1.south)
+  \node[score, mit] (s1) at ([yshift=-0.45cm]A.west |- tags.south)
     {\harmicon{link.pdf}Linking};
   \node[score, mit, right=3pt of s1] (s2)
     {\harmicon{identify.pdf}Identifying};
@@ -544,20 +548,20 @@ LINDDUN forces you to reason crossing by crossing.}
   % on the frontier (angles 68, 48, 30, 11 degrees)
   \fill[linddunpurple] (2.81,3.89) circle (3pt);
   \node[lbl,anchor=south west] at (3.0,3.95)
-        {\footnotesize\textbf{Use cash}\\[-1pt]
-         \scriptsize hides purchase from bank};
-  \fill[linddunpurple] (5.02,3.12) circle (3pt);
-  \node[lbl,anchor=west] at (5.5,3.25)
         {\footnotesize\textbf{Stealth addresses}\\[-1pt]
          \scriptsize fresh address per payment};
-  \fill[linddunpurple] (6.50,2.10) circle (3pt);
-  \node[lbl,anchor=west] at (6.75,2.10)
+  \fill[linddunpurple] (5.02,3.12) circle (3pt);
+  \node[lbl,anchor=west] at (5.5,3.25)
         {\footnotesize\textbf{Shielded transactions}\\[-1pt]
          \scriptsize hide sender, recipient, amount};
-  \fill[linddunpurple] (7.36,0.80) circle (3pt);
-  \node[lbl,anchor=west] at (7.6,0.80)
+  \fill[linddunpurple] (6.50,2.10) circle (3pt);
+  \node[lbl,anchor=west] at (6.75,2.10)
         {\footnotesize\textbf{Only burner devices \& accounts}\\[-1pt]
          \scriptsize no cards, regularly recreated accounts};
+  \fill[linddunpurple] (7.36,0.80) circle (3pt);
+  \node[lbl,anchor=west] at (7.6,0.80)
+        {\footnotesize\textbf{Use cash}\\[-1pt]
+         \scriptsize hides purchase from bank};
 
   % inside the frontier
   \fill[devconorange] (0.6,2.75) circle (3pt);
@@ -653,7 +657,7 @@ using both \textbf{technical} and organizational processes.
 % ------------------------------------------------------------
 \begin{frame}{Takeaways}
 \begin{itemize}
-  \item LINDDUN gives cypherpunks a \textbf{precise vocabulary} for privacy
+  \item LINDDUN gives us a \textbf{precise vocabulary} for privacy
         harms --- the same one regulators use. Speak it fluently to argue back.
   \item Each of the 7 harms maps to \textbf{concrete crypto attack patterns}
         and to a \textbf{matching PET}.

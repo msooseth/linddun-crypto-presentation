@@ -11,7 +11,7 @@ A talk by Daniel Calderón and Máté Soós on applying the
 ## Source
 
 The slides are written in LaTeX Beamer. `linddun-talk.tex` is the Devcon version;
-the Berlin version is at commit `692b1a0`.
+the Cypherpunk Summit version is at commit `692b1a0`.
 
 ```sh
 for svg in img/*.svg; do rsvg-convert -f pdf -o "${svg%.svg}.pdf" "$svg"; done
